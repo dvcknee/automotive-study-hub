@@ -3,9 +3,12 @@ import ThemeLayout from './ThemeLayout.vue'
 import HomeLanding from './HomeLanding.vue'
 import EeiLanding from './EeiLanding.vue'
 import MceLanding from './MceLanding.vue'
+import DicLanding from './DicLanding.vue'
+import SlideViewer from './SlideViewer.vue'
 import './custom.css'
 import './subject-eei101.css'
 import './subject-mce201.css'
+import './subject-dic201.css'
 
 export default {
   extends: DefaultTheme,
@@ -14,5 +17,7 @@ export default {
     app.component('HomeLanding', HomeLanding)
     app.component('EeiLanding', EeiLanding)
     app.component('MceLanding', MceLanding)
+    app.component('DicLanding', DicLanding)
+    app.component('SlideViewer', SlideViewer)
   }
 }

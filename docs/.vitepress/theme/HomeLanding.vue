@@ -181,6 +181,7 @@ function scrollTo(id: string) {
           <h3>Môn học hiện có</h3>
           <a :href="withBase('/asi101/')">Kỳ 1 — ASI101 (Automotive Systems)</a>
           <a :href="withBase('/eei101/')">Kỳ 1 — EEI101 (Electrical &amp; Electronics)</a>
+          <a :href="withBase('/dic201/')">Kỳ 3 — DIC201 (Digital Circuits)</a>
           <a :href="withBase('/mce201/')">Kỳ 4 — MCE201 (Measurement &amp; Control)</a>
         </div>
 

@@ -12,6 +12,8 @@ export default defineConfig({
       pageData.frontmatter.pageClass = 'subject-eei101'
     } else if (pageData.relativePath.startsWith('mce201/')) {
       pageData.frontmatter.pageClass = 'subject-mce201'
+    } else if (pageData.relativePath.startsWith('dic201/')) {
+      pageData.frontmatter.pageClass = 'subject-dic201'
     } else if (pageData.relativePath.startsWith('asi101/')) {
       pageData.frontmatter.pageClass = 'subject-asi101'
     }
@@ -49,6 +51,7 @@ export default defineConfig({
         items: [
           { text: 'Kỳ 1 — ASI101 (Automotive Systems)', link: '/asi101/' },
           { text: 'Kỳ 1 — EEI101 (Electrical & Electronics)', link: '/eei101/' },
+          { text: 'Kỳ 3 — DIC201 (Digital Circuits)', link: '/dic201/' },
           { text: 'Kỳ 4 — MCE201 (Measurement & Control)', link: '/mce201/' }
         ]
       },
@@ -183,6 +186,47 @@ export default defineConfig({
             { text: 'Ch. 11 — Frequency Response', link: '/mce201/chuong-11' },
             { text: 'Ch. 12 — Nyquist Diagrams', link: '/mce201/chuong-12' },
             { text: 'Ch. 13 — Control System Design', link: '/mce201/chuong-13' }
+          ]
+        }
+      ],
+      '/dic201/': [
+        {
+          text: 'DIC201 — Mở đầu',
+          items: [
+            { text: 'Tổng quan môn DIC201', link: '/dic201/' },
+            { text: 'Lời mở đầu (Intro)', link: '/dic201/gioi-thieu' }
+          ]
+        },
+        {
+          text: '01 · Hệ đếm, Logic & Mạch Tổ hợp',
+          collapsed: false,
+          items: [
+            { text: 'Ch. 2 — Hệ thống số & Phần bù 2', link: '/dic201/chuong-02' },
+            { text: 'Ch. 3 — Cổng Logic & PLD', link: '/dic201/chuong-03' },
+            { text: 'Ch. 4 — Đại số Boolean & K-Map', link: '/dic201/chuong-04' },
+            { text: 'Ch. 5 — Phân tích Mạch Tổ hợp', link: '/dic201/chuong-05' },
+            { text: 'Ch. 6 — Các Mạch Tổ hợp Cơ bản', link: '/dic201/chuong-06' }
+          ]
+        },
+        {
+          text: '02 · Mạch Tuần tự & Khả trình',
+          collapsed: false,
+          items: [
+            { text: 'Ch. 7 — Latch, Flip-Flop & Oneshot', link: '/dic201/chuong-07' },
+            { text: 'Ch. 8 — Thanh ghi Dịch (Shift Register)', link: '/dic201/chuong-08' },
+            { text: 'Ch. 9 — Bộ đếm (Counters)', link: '/dic201/chuong-09' },
+            { text: 'Ch. 10 — Logic Khả trình (CPLD/FPGA)', link: '/dic201/chuong-10' }
+          ]
+        },
+        {
+          text: '03 · Bộ nhớ, ADC/DAC, MCU & CMOS',
+          collapsed: false,
+          items: [
+            { text: 'Ch. 11 — Bộ nhớ Bán dẫn (RAM/ROM/Flash)', link: '/dic201/chuong-11' },
+            { text: 'Ch. 12 — Chuyển đổi Tín hiệu (ADC/DAC)', link: '/dic201/chuong-12' },
+            { text: 'Ch. 13 — Truyền Dữ liệu (Data Trans.)', link: '/dic201/chuong-13' },
+            { text: 'Ch. 14 — Hệ thống Máy tính & MCU/SoC', link: '/dic201/chuong-14' },
+            { text: 'Ch. 15 — Công nghệ IC (CMOS / TTL)', link: '/dic201/chuong-15' }
           ]
         }
       ]
