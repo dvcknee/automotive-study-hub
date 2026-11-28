@@ -3,15 +3,28 @@ import { defineConfig } from 'vitepress'
 export default defineConfig({
   base: process.env.VITEPRESS_BASE || '/',
   lang: 'vi-VN',
-  title: 'Automotive Study Hub',
+  title: 'AUTOMOTIVE HUB',
   description: 'Cổng tài liệu tổng hợp & ôn tập các môn chuyên ngành Công nghệ Ô tô số (FPTU)',
   cleanUrls: true,
+  appearance: 'force-dark',
+  head: [
+    ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
+    ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
+    [
+      'link',
+      {
+        rel: 'stylesheet',
+        href: 'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap'
+      }
+    ]
+  ],
   themeConfig: {
+    siteTitle: 'AUTOMOTIVE',
     search: {
       provider: 'local',
       options: {
         translations: {
-          button: { buttonText: 'Tìm kiếm bài học...', buttonAriaLabel: 'Tìm kiếm' },
+          button: { buttonText: 'Tìm kiếm...', buttonAriaLabel: 'Tìm kiếm' },
           modal: {
             noResultsText: 'Không tìm thấy kết quả cho',
             resetButtonTitle: 'Xóa từ khóa',
@@ -27,7 +40,8 @@ export default defineConfig({
         items: [
           { text: 'Kỳ 1 — ASI101 (Automotive Systems)', link: '/asi101/' }
         ]
-      }
+      },
+      { text: 'Phụ lục Công thức', link: '/asi101/phu-luc-a' }
     ],
     sidebar: {
       '/asi101/': [
@@ -39,7 +53,7 @@ export default defineConfig({
           ]
         },
         {
-          text: 'Phần 1: Tổng quan & Hệ thống Truyền lực',
+          text: '01 · Tổng quan & Truyền lực',
           collapsed: false,
           items: [
             { text: 'Ch. 1 — Tổng quan, lịch sử & thị trường', link: '/asi101/chuong-01' },
@@ -52,7 +66,7 @@ export default defineConfig({
           ]
         },
         {
-          text: 'Phần 2: Khung gầm, An toàn & Thân xe',
+          text: '02 · Khung gầm, An toàn & Thân xe',
           collapsed: false,
           items: [
             { text: 'Ch. 8 — Hệ thống treo', link: '/asi101/chuong-08' },
@@ -63,7 +77,7 @@ export default defineConfig({
           ]
         },
         {
-          text: 'Phần 3: Hybrid, Tự hành, Phần mềm & AUTOSAR',
+          text: '03 · Hybrid, Tự hành & AUTOSAR',
           collapsed: false,
           items: [
             { text: 'Ch. 13 — Xe hybrid', link: '/asi101/chuong-13' },
@@ -92,7 +106,6 @@ export default defineConfig({
     },
     lastUpdatedText: 'Cập nhật lần cuối',
     returnToTopLabel: 'Lên đầu trang',
-    sidebarMenuLabel: 'Danh mục',
-    darkModeSwitchLabel: 'Giao diện sáng/tối'
+    sidebarMenuLabel: 'Danh mục'
   }
 })

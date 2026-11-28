@@ -1,0 +1,161 @@
+/* ==========================================================================
+   MNTN-Inspired Editorial Dark Luxury Theme for Automotive Study Hub
+   Palette: Deep Midnight Slate (#0B1D26) + Champagne Gold (#FBD784)
+   Typography: Playfair Display (Editorial Serif) + Plus Jakarta Sans
+   ========================================================================== */
+
+:root,
+.dark {
+  --mntn-bg: #0b1d26;
+  --mntn-bg-elevated: #0f2632;
+  --mntn-bg-card: #122d3b;
+  --mntn-gold: #fbd784;
+  --mntn-gold-soft: rgba(251, 215, 132, 0.14);
+  --mntn-text: #eef3f6;
+  --mntn-text-muted: #9fb3bf;
+  --mntn-border: rgba(255, 255, 255, 0.09);
+
+  /* VitePress Theme Token Overrides */
+  --vp-font-family-base: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --vp-font-family-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --vp-c-bg: var(--mntn-bg);
+  --vp-c-bg-alt: #08161d;
+  --vp-c-bg-elv: var(--mntn-bg-elevated);
+  --vp-c-bg-soft: var(--mntn-bg-card);
+
+  --vp-c-text-1: #ffffff;
+  --vp-c-text-2: #c5d4dc;
+  --vp-c-text-3: #869eab;
+
+  --vp-c-border: rgba(255, 255, 255, 0.1);
+  --vp-c-divider: rgba(255, 255, 255, 0.08);
+  --vp-c-gutter: rgba(255, 255, 255, 0.06);
+
+  --vp-c-brand-1: #fbd784;
+  --vp-c-brand-2: #ffe29e;
+  --vp-c-brand-3: #e5be65;
+  --vp-c-brand-soft: rgba(251, 215, 132, 0.14);
+
+  --vp-nav-bg-color: rgba(11, 29, 38, 0.82);
+  --vp-sidebar-bg-color: #091820;
+  --vp-local-search-bg: #0f2632;
+  --vp-local-search-result-bg: #122d3b;
+  --vp-code-block-bg: #07141b;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--mntn-bg);
+}
+
+/* Editorial Brand Wordmark */
+.VPNavBarTitle .title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #ffffff;
+}
+
+.VPNavBar {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.VPNavBar.top {
+  background-color: transparent !important;
+  border-bottom-color: transparent !important;
+}
+
+/* Editorial Typography inside Chapter Docs */
+.vp-doc h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+  font-size: 2.35rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  margin-bottom: 1.4rem;
+}
+
+.vp-doc h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+  font-size: 1.55rem;
+  color: var(--mntn-gold);
+  border-top: 1px solid rgba(251, 215, 132, 0.16);
+  padding-top: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.vp-doc h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: #ffffff;
+}
+
+.vp-doc p,
+.vp-doc li {
+  color: #d6e2e8;
+  line-height: 1.8;
+  font-size: 1rem;
+}
+
+.vp-doc strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.vp-doc blockquote {
+  border-left: 3px solid var(--mntn-gold);
+  background: rgba(251, 215, 132, 0.06);
+  padding: 0.9rem 1.2rem;
+  border-radius: 0 8px 8px 0;
+  color: #e4edf2;
+}
+
+.vp-doc table {
+  border-collapse: collapse;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.vp-doc th {
+  background-color: #122d3b;
+  color: var(--mntn-gold);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+}
+
+.vp-doc tr:nth-child(2n) {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* Sidebar Styling */
+.VPSidebarItem.level-0 > .item > .text {
+  color: var(--mntn-gold);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+}
+
+.VPSidebarItem.is-active > .item > .link > .text {
+  color: var(--mntn-gold) !important;
+  font-weight: 600;
+}
+
+.VPDocAsideOutline .outline-link.active {
+  color: var(--mntn-gold);
+}
+
+/* Full-bleed landing page support */
+.VPPage {
+  padding: 0 !important;
+}
