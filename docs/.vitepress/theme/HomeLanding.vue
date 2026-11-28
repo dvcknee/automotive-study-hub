@@ -27,13 +27,13 @@ const cards = [
   {
     id: 'section-02',
     num: '02',
-    kicker: 'CẤU TRÚC 3 PHẦN MẠCH LẠC',
-    title: 'Từ Khung gầm, Phanh Lái đến Điện tử & AUTOSAR',
-    body: 'Lộ trình đọc đi liền mạch từ Phần 1 (Truyền lực), Phần 2 (Treo, Phanh, Thân xe, Lái & Lốp) sang Phần 3 (Xe Hybrid, Xe tự hành, Kiến trúc phần mềm ô tô và tiêu chuẩn Classic AUTOSAR).',
-    cta: 'Bắt đầu từ Chương 1',
-    href: '/asi101/chuong-01',
+    kicker: 'KỲ 1 · EEI101',
+    title: 'Electrical & Electronics Engineering',
+    body: 'Trọn bộ 14 chương Điện – Điện tử nền tảng cho kỹ sư ô tô: Cơ sở điện học, Thiết bị đo (DMM/Oscilloscope), Mạch DC/AC, Bán dẫn, Bộ nguồn, Op-Amp, Mạch Logic, Cảm biến và Truyền tín hiệu.',
+    cta: 'Mở môn EEI101',
+    href: '/eei101/',
     image: '/images/sec-02.jpg',
-    alt: 'Hệ thống phanh và khung gầm ô tô',
+    alt: 'Mạch điện và phần cứng kỹ thuật ô tô',
     reverse: true
   },
   {
@@ -179,8 +179,8 @@ function scrollTo(id: string) {
 
         <div class="mntn-footer-col">
           <h3>Môn học hiện có</h3>
-          <a :href="withBase('/asi101/')">ASI101 — Automotive Systems</a>
-          <a :href="withBase('/asi101/gioi-thieu')">Lời mở đầu &amp; Cách dùng</a>
+          <a :href="withBase('/asi101/')">Kỳ 1 — ASI101 (Automotive Systems)</a>
+          <a :href="withBase('/eei101/')">Kỳ 1 — EEI101 (Electrical &amp; Electronics)</a>
           <a :href="withBase('/asi101/phu-luc-a')">Phụ lục A — Công thức cần nhớ</a>
         </div>
 

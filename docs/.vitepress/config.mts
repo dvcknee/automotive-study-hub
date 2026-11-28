@@ -38,7 +38,8 @@ export default defineConfig({
       {
         text: 'Môn học',
         items: [
-          { text: 'Kỳ 1 — ASI101 (Automotive Systems)', link: '/asi101/' }
+          { text: 'Kỳ 1 — ASI101 (Automotive Systems)', link: '/asi101/' },
+          { text: 'Kỳ 1 — EEI101 (Electrical & Electronics)', link: '/eei101/' }
         ]
       },
       { text: 'Phụ lục Công thức', link: '/asi101/phu-luc-a' }
@@ -92,6 +93,47 @@ export default defineConfig({
           text: 'Phụ lục',
           items: [
             { text: 'Phụ lục A — Bảng công thức cần nhớ', link: '/asi101/phu-luc-a' }
+          ]
+        }
+      ],
+      '/eei101/': [
+        {
+          text: 'EEI101 — Mở đầu',
+          items: [
+            { text: 'Tổng quan môn EEI101', link: '/eei101/' },
+            { text: 'Lời mở đầu (Intro)', link: '/eei101/gioi-thieu' }
+          ]
+        },
+        {
+          text: '01 · Cơ sở Điện học & Mạch DC/AC',
+          collapsed: false,
+          items: [
+            { text: 'Ch. 1 — Cơ sở điện học', link: '/eei101/chuong-01' },
+            { text: 'Ch. 2 — Mô phỏng mạch điện', link: '/eei101/chuong-02' },
+            { text: 'Ch. 3 — Thiết bị đo và phép đo', link: '/eei101/chuong-03' },
+            { text: 'Ch. 4 — Linh kiện thụ động', link: '/eei101/chuong-04' },
+            { text: 'Ch. 5 — Mạch điện một chiều', link: '/eei101/chuong-05' },
+            { text: 'Ch. 6 — Điện áp & dòng điện xoay chiều', link: '/eei101/chuong-06' }
+          ]
+        },
+        {
+          text: '02 · Bán dẫn, Nguồn & Khuếch đại',
+          collapsed: false,
+          items: [
+            { text: 'Ch. 7 — Chất bán dẫn', link: '/eei101/chuong-07' },
+            { text: 'Ch. 8 — Nguồn điện và bộ nguồn', link: '/eei101/chuong-08' },
+            { text: 'Ch. 9 — Mạch khuếch đại', link: '/eei101/chuong-09' },
+            { text: 'Ch. 10 — Bộ khuếch đại thuật toán', link: '/eei101/chuong-10' },
+            { text: 'Ch. 11 — Mạch dao động', link: '/eei101/chuong-11' }
+          ]
+        },
+        {
+          text: '03 · Logic, Cảm biến & Truyền tín hiệu',
+          collapsed: false,
+          items: [
+            { text: 'Ch. 12 — Mạch logic', link: '/eei101/chuong-12' },
+            { text: 'Ch. 13 — Cảm biến và giao tiếp', link: '/eei101/chuong-13' },
+            { text: 'Ch. 14 — Truyền tín hiệu có dây & không dây', link: '/eei101/chuong-14' }
           ]
         }
       ]
