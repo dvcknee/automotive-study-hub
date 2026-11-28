@@ -10,6 +10,8 @@ export default defineConfig({
   transformPageData(pageData) {
     if (pageData.relativePath.startsWith('eei101/')) {
       pageData.frontmatter.pageClass = 'subject-eei101'
+    } else if (pageData.relativePath.startsWith('mce201/')) {
+      pageData.frontmatter.pageClass = 'subject-mce201'
     } else if (pageData.relativePath.startsWith('asi101/')) {
       pageData.frontmatter.pageClass = 'subject-asi101'
     }
@@ -46,7 +48,8 @@ export default defineConfig({
         text: 'Môn học',
         items: [
           { text: 'Kỳ 1 — ASI101 (Automotive Systems)', link: '/asi101/' },
-          { text: 'Kỳ 1 — EEI101 (Electrical & Electronics)', link: '/eei101/' }
+          { text: 'Kỳ 1 — EEI101 (Electrical & Electronics)', link: '/eei101/' },
+          { text: 'Kỳ 4 — MCE201 (Measurement & Control)', link: '/mce201/' }
         ]
       },
       { text: 'Phụ lục Công thức', link: '/asi101/phu-luc-a' }
@@ -141,6 +144,45 @@ export default defineConfig({
             { text: 'Ch. 12 — Mạch logic', link: '/eei101/chuong-12' },
             { text: 'Ch. 13 — Cảm biến và giao tiếp', link: '/eei101/chuong-13' },
             { text: 'Ch. 14 — Truyền tín hiệu có dây & không dây', link: '/eei101/chuong-14' }
+          ]
+        }
+      ],
+      '/mce201/': [
+        {
+          text: 'MCE201 — Mở đầu',
+          items: [
+            { text: 'Tổng quan môn MCE201', link: '/mce201/' },
+            { text: 'Lời mở đầu (Intro)', link: '/mce201/gioi-thieu' }
+          ]
+        },
+        {
+          text: '01 · Hệ thống Đo lường',
+          collapsed: false,
+          items: [
+            { text: 'Ch. 1 — Measurement Systems', link: '/mce201/chuong-01' },
+            { text: 'Ch. 2 — Instrumentation Elements', link: '/mce201/chuong-02' },
+            { text: 'Ch. 3 — Measurement Case Studies', link: '/mce201/chuong-03' }
+          ]
+        },
+        {
+          text: '02 · Điều khiển & Chấp hành',
+          collapsed: false,
+          items: [
+            { text: 'Ch. 4 — Control Systems', link: '/mce201/chuong-04' },
+            { text: 'Ch. 5 — Process Controllers (PID)', link: '/mce201/chuong-05' },
+            { text: 'Ch. 6 — Correction Elements', link: '/mce201/chuong-06' }
+          ]
+        },
+        {
+          text: '03 · Mô hình hóa & Đáp ứng',
+          collapsed: false,
+          items: [
+            { text: 'Ch. 8 — System Models', link: '/mce201/chuong-08' },
+            { text: 'Ch. 9 — Transfer Function', link: '/mce201/chuong-09' },
+            { text: 'Ch. 10 — System Response', link: '/mce201/chuong-10' },
+            { text: 'Ch. 11 — Frequency Response', link: '/mce201/chuong-11' },
+            { text: 'Ch. 12 — Nyquist Diagrams', link: '/mce201/chuong-12' },
+            { text: 'Ch. 13 — Control System Design', link: '/mce201/chuong-13' }
           ]
         }
       ]

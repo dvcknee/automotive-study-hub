@@ -11,6 +11,8 @@ function syncSubjectTheme(path: string) {
   const root = document.documentElement
   if (path.includes('/eei101')) {
     root.dataset.subject = 'eei101'
+  } else if (path.includes('/mce201')) {
+    root.dataset.subject = 'mce201'
   } else if (path.includes('/asi101')) {
     root.dataset.subject = 'asi101'
   } else {

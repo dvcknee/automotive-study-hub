@@ -1,0 +1,192 @@
+/* ==========================================================================
+   Subject Theme: MCE201 — Swiss Editorial Minimal (Warm Paper Light Mode)
+   Palette: Warm Paper (#F6F4EF) + Deep Ink (#141416) + International Orange (#EA580C)
+   Typography: Space Grotesk + Plus Jakarta Sans + JetBrains Mono
+   Scoped via BOTH `.Layout.subject-mce201` AND `html[data-subject="mce201"]`
+   ========================================================================== */
+
+.Layout.subject-mce201,
+html[data-subject="mce201"],
+html[data-subject="mce201"].dark {
+  --vp-c-bg: #f6f4ef !important;
+  --vp-c-bg-alt: #ede9e0 !important;
+  --vp-c-bg-elv: #ffffff !important;
+  --vp-c-bg-soft: #eae5da !important;
+
+  --vp-c-brand-1: #ea580c !important;
+  --vp-c-brand-2: #c2410c !important;
+  --vp-c-brand-3: #9a3412 !important;
+  --vp-c-brand-soft: rgba(234, 88, 12, 0.12) !important;
+
+  --vp-c-text-1: #141416 !important;
+  --vp-c-text-2: #3f3f46 !important;
+  --vp-c-text-3: #71717a !important;
+
+  --vp-c-border: rgba(20, 20, 22, 0.16) !important;
+  --vp-c-divider: rgba(20, 20, 22, 0.12) !important;
+  --vp-c-gutter: rgba(20, 20, 22, 0.1) !important;
+
+  --vp-nav-bg-color: rgba(246, 244, 239, 0.92) !important;
+  --vp-sidebar-bg-color: #ede9e0 !important;
+  --vp-code-block-bg: #1c1917 !important;
+
+  background-color: #f6f4ef !important;
+  color: #141416 !important;
+}
+
+/* Navbar */
+.Layout.subject-mce201 .VPNavBar {
+  background-color: rgba(246, 244, 239, 0.94) !important;
+  border-bottom: 1px solid rgba(20, 20, 22, 0.14) !important;
+}
+
+.Layout.subject-mce201 .VPNavBarTitle .title {
+  font-family: 'Space Grotesk', sans-serif !important;
+  letter-spacing: 0.08em;
+  color: #141416 !important;
+}
+
+.Layout.subject-mce201 .VPNavBarMenuLink,
+.Layout.subject-mce201 .VPNavBarMenuGroup .button,
+.Layout.subject-mce201 .DocSearch-Button {
+  color: #141416 !important;
+}
+
+.Layout.subject-mce201 .VPNavBarSearchButton,
+.Layout.subject-mce201 .DocSearch-Button {
+  background-color: #eae5da !important;
+  border: 1px solid rgba(20, 20, 22, 0.14) !important;
+}
+
+/* Content Surface */
+.Layout.subject-mce201 .VPContent,
+.Layout.subject-mce201 .VPDoc {
+  background-color: #f6f4ef !important;
+}
+
+/* Sidebar */
+.Layout.subject-mce201 .VPSidebar {
+  background-color: #ede9e0 !important;
+  border-right: 1px solid rgba(20, 20, 22, 0.14) !important;
+}
+
+.Layout.subject-mce201 .VPSidebarItem.level-0 > .item > .text {
+  font-family: 'JetBrains Mono', monospace !important;
+  color: #ea580c !important;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+}
+
+.Layout.subject-mce201 .VPSidebarItem .link .text {
+  color: #3f3f46 !important;
+}
+
+.Layout.subject-mce201 .VPSidebarItem.is-active > .item > .link > .text {
+  color: #ea580c !important;
+  font-weight: 700;
+}
+
+.Layout.subject-mce201 .VPSidebarItem .link:hover .text {
+  color: #141416 !important;
+}
+
+/* Right Outline */
+.Layout.subject-mce201 .VPDocAsideOutline .outline-title {
+  color: #141416 !important;
+}
+
+.Layout.subject-mce201 .VPDocAsideOutline .outline-link {
+  color: #52525b !important;
+}
+
+.Layout.subject-mce201 .VPDocAsideOutline .outline-link.active {
+  color: #ea580c !important;
+  font-weight: 600;
+}
+
+.Layout.subject-mce201 .VPDocAsideOutline .outline-marker {
+  background-color: #ea580c !important;
+}
+
+/* Swiss Editorial Typography */
+.Layout.subject-mce201 .vp-doc h1 {
+  font-family: 'Space Grotesk', sans-serif !important;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #141416 !important;
+}
+
+.Layout.subject-mce201 .vp-doc h2 {
+  font-family: 'Space Grotesk', sans-serif !important;
+  font-weight: 700;
+  color: #141416 !important;
+  border-top: 2px solid #141416 !important;
+  padding-top: 1.25rem;
+}
+
+.Layout.subject-mce201 .vp-doc h3 {
+  font-family: 'Space Grotesk', sans-serif !important;
+  color: #ea580c !important;
+}
+
+.Layout.subject-mce201 .vp-doc p,
+.Layout.subject-mce201 .vp-doc li {
+  color: #27272a !important;
+}
+
+.Layout.subject-mce201 .vp-doc strong {
+  color: #141416 !important;
+  font-weight: 700;
+}
+
+.Layout.subject-mce201 .vp-doc a {
+  color: #ea580c !important;
+}
+
+.Layout.subject-mce201 .vp-doc blockquote {
+  border-left: 3px solid #ea580c !important;
+  background: #eae5da !important;
+  color: #27272a !important;
+}
+
+.Layout.subject-mce201 .vp-doc th {
+  background-color: #141416 !important;
+  color: #f6f4ef !important;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.Layout.subject-mce201 .vp-doc td {
+  color: #27272a !important;
+  border-color: rgba(20, 20, 22, 0.14) !important;
+}
+
+.Layout.subject-mce201 .vp-doc tr:nth-child(2n) {
+  background-color: rgba(20, 20, 22, 0.03) !important;
+}
+
+.Layout.subject-mce201 .vp-doc code {
+  color: #c2410c !important;
+  background-color: rgba(234, 88, 12, 0.1) !important;
+}
+
+/* Prev / Next Pager Cards */
+.Layout.subject-mce201 .pager-link {
+  border: 1px solid rgba(20, 20, 22, 0.18) !important;
+  background: #ffffff !important;
+}
+
+.Layout.subject-mce201 .pager-link:hover {
+  border-color: #ea580c !important;
+}
+
+.Layout.subject-mce201 .pager-link .desc {
+  color: #71717a !important;
+}
+
+.Layout.subject-mce201 .pager-link .title {
+  color: #141416 !important;
+}
+
+.Layout.subject-mce201 .pager-link:hover .title {
+  color: #ea580c !important;
+}

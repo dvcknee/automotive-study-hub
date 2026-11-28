@@ -39,13 +39,13 @@ const cards = [
   {
     id: 'section-03',
     num: '03',
-    kicker: 'ÔN THI & TRA CỨU TỨC THỜI',
-    title: 'Bảng Công thức Cốt lõi & Tìm kiếm Ctrl + K',
-    body: 'Tổng hợp toàn bộ công thức, ký hiệu kỹ thuật và thuật ngữ tiếng Anh quan trọng trong Phụ lục A. Bấm Ctrl + K ở bất kỳ trang nào để nhảy thẳng tới đúng khái niệm cần ôn trước giờ thi.',
-    cta: 'Xem Phụ lục Công thức',
-    href: '/asi101/phu-luc-a',
+    kicker: 'KỲ 4 · MCE201',
+    title: 'Measurement & Control Engineering',
+    body: 'Hệ thống đo lường, vòng điều khiển kín PID, hàm truyền G(s), đáp ứng tần số và giản đồ Nyquist — thiết kế riêng theo phong cách Swiss Editorial (nền giấy ấm Light Mode) giúp đổi gió khi học.',
+    cta: 'Mở môn MCE201',
+    href: '/mce201/',
     image: '/images/sec-03.jpg',
-    alt: 'Khoang lái kỹ thuật số và điện tử ô tô',
+    alt: 'Hệ thống đo lường và điều khiển ô tô',
     reverse: false
   }
 ]
@@ -181,7 +181,7 @@ function scrollTo(id: string) {
           <h3>Môn học hiện có</h3>
           <a :href="withBase('/asi101/')">Kỳ 1 — ASI101 (Automotive Systems)</a>
           <a :href="withBase('/eei101/')">Kỳ 1 — EEI101 (Electrical &amp; Electronics)</a>
-          <a :href="withBase('/asi101/phu-luc-a')">Phụ lục A — Công thức cần nhớ</a>
+          <a :href="withBase('/mce201/')">Kỳ 4 — MCE201 (Measurement &amp; Control)</a>
         </div>
 
         <div class="mntn-footer-col">
