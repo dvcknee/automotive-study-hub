@@ -7,6 +7,13 @@ export default defineConfig({
   description: 'Cổng tài liệu tổng hợp & ôn tập các môn chuyên ngành Công nghệ Ô tô số (FPTU)',
   cleanUrls: true,
   appearance: 'force-dark',
+  transformPageData(pageData) {
+    if (pageData.relativePath.startsWith('eei101/')) {
+      pageData.frontmatter.pageClass = 'subject-eei101'
+    } else if (pageData.relativePath.startsWith('asi101/')) {
+      pageData.frontmatter.pageClass = 'subject-asi101'
+    }
+  },
   head: [
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],

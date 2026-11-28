@@ -2,97 +2,134 @@
    Subject Theme: EEI101 — Cyber-Lab / Hardware Blueprint (Linear/Dev-Docs)
    Palette: Deep Carbon (#090B10) + Electric Cyan (#38BDF8) + Scope Green (#34D399)
    Typography: Space Grotesk (Tech Geometric) + JetBrains Mono
-   Strictly scoped to html[data-subject="eei101"] — does NOT affect ASI101/Home
+   Scoped via BOTH build-time `.Layout.subject-eei101` AND `html[data-subject="eei101"]`
    ========================================================================== */
 
+.Layout.subject-eei101,
 html[data-subject="eei101"],
 html[data-subject="eei101"].dark {
-  --vp-c-bg: #090b10;
-  --vp-c-bg-alt: #06080d;
-  --vp-c-bg-elv: #0e131d;
-  --vp-c-bg-soft: #111827;
+  --vp-c-bg: #090b10 !important;
+  --vp-c-bg-alt: #06080d !important;
+  --vp-c-bg-elv: #0e131d !important;
+  --vp-c-bg-soft: #111827 !important;
 
-  --vp-c-brand-1: #38bdf8;
-  --vp-c-brand-2: #7dd3fc;
-  --vp-c-brand-3: #0284c7;
-  --vp-c-brand-soft: rgba(56, 189, 248, 0.14);
+  --vp-c-brand-1: #38bdf8 !important;
+  --vp-c-brand-2: #7dd3fc !important;
+  --vp-c-brand-3: #0284c7 !important;
+  --vp-c-brand-soft: rgba(56, 189, 248, 0.16) !important;
 
-  --vp-c-text-1: #f8fafc;
-  --vp-c-text-2: #cbd5e1;
-  --vp-c-text-3: #64748b;
+  --vp-c-text-1: #f8fafc !important;
+  --vp-c-text-2: #cbd5e1 !important;
+  --vp-c-text-3: #64748b !important;
 
-  --vp-c-border: rgba(56, 189, 248, 0.16);
-  --vp-c-divider: rgba(148, 163, 184, 0.12);
-  --vp-nav-bg-color: rgba(9, 11, 16, 0.85);
-  --vp-sidebar-bg-color: #070a10;
-  --vp-code-block-bg: #05070b;
+  --vp-c-border: rgba(56, 189, 248, 0.22) !important;
+  --vp-c-divider: rgba(56, 189, 248, 0.14) !important;
+  --vp-nav-bg-color: rgba(9, 11, 16, 0.88) !important;
+  --vp-sidebar-bg-color: #06080d !important;
+  --vp-code-block-bg: #05070b !important;
 
-  background-color: #090b10;
+  background-color: #090b10 !important;
 }
 
-/* Navbar accent */
-html[data-subject="eei101"] .VPNavBarTitle .title {
-  font-family: 'Space Grotesk', sans-serif;
+/* Navbar */
+.Layout.subject-eei101 .VPNavBar {
+  background-color: rgba(9, 11, 16, 0.88) !important;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.18) !important;
+}
+
+.Layout.subject-eei101 .VPNavBarTitle .title {
+  font-family: 'Space Grotesk', sans-serif !important;
   letter-spacing: 0.08em;
-  color: #f8fafc;
+  color: #38bdf8 !important;
 }
 
-/* Subtle engineering grid behind doc content */
-html[data-subject="eei101"] .VPDoc {
+/* Blueprint grid background on chapter pages */
+.Layout.subject-eei101 .VPContent,
+.Layout.subject-eei101 .VPDoc {
+  background-color: #090b10 !important;
   background-image:
-    linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
-  background-size: 36px 36px;
+    linear-gradient(rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
-/* Crisp Technical Headings */
-html[data-subject="eei101"] .vp-doc h1 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  color: #f8fafc;
+/* Sidebar */
+.Layout.subject-eei101 .VPSidebar {
+  background-color: #06080d !important;
+  border-right: 1px solid rgba(56, 189, 248, 0.16) !important;
 }
 
-html[data-subject="eei101"] .vp-doc h2 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 600;
-  color: #38bdf8;
-  border-top: 1px solid rgba(56, 189, 248, 0.2);
-}
-
-html[data-subject="eei101"] .vp-doc h3 {
-  font-family: 'Space Grotesk', sans-serif;
-  color: #34d399;
-}
-
-html[data-subject="eei101"] .vp-doc blockquote {
-  border-left: 3px solid #34d399;
-  background: rgba(52, 211, 153, 0.07);
-}
-
-html[data-subject="eei101"] .vp-doc th {
-  background-color: #101827;
-  color: #38bdf8;
-  font-family: 'JetBrains Mono', monospace;
-}
-
-html[data-subject="eei101"] .vp-doc code {
-  color: #34d399;
-  background-color: rgba(52, 211, 153, 0.1);
-}
-
-/* Sidebar & Outline in Cyan/Emerald */
-html[data-subject="eei101"] .VPSidebarItem.level-0 > .item > .text {
-  font-family: 'JetBrains Mono', monospace;
-  color: #38bdf8;
+.Layout.subject-eei101 .VPSidebarItem.level-0 > .item > .text {
+  font-family: 'JetBrains Mono', monospace !important;
+  color: #38bdf8 !important;
   font-size: 0.72rem;
   letter-spacing: 0.1em;
 }
 
-html[data-subject="eei101"] .VPSidebarItem.is-active > .item > .link > .text {
+.Layout.subject-eei101 .VPSidebarItem.is-active > .item > .link > .text {
+  color: #34d399 !important;
+  font-weight: 700;
+}
+
+.Layout.subject-eei101 .VPSidebarItem .link:hover .text {
+  color: #7dd3fc !important;
+}
+
+/* Right Outline */
+.Layout.subject-eei101 .VPDocAsideOutline .outline-link.active {
+  color: #38bdf8 !important;
+}
+
+.Layout.subject-eei101 .VPDocAsideOutline .outline-marker {
+  background-color: #34d399 !important;
+}
+
+/* Technical Headings & Typography */
+.Layout.subject-eei101 .vp-doc h1 {
+  font-family: 'Space Grotesk', sans-serif !important;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #f8fafc !important;
+}
+
+.Layout.subject-eei101 .vp-doc h2 {
+  font-family: 'Space Grotesk', sans-serif !important;
+  font-weight: 600;
+  color: #38bdf8 !important;
+  border-top: 1px solid rgba(56, 189, 248, 0.24) !important;
+}
+
+.Layout.subject-eei101 .vp-doc h3 {
+  font-family: 'Space Grotesk', sans-serif !important;
   color: #34d399 !important;
 }
 
-html[data-subject="eei101"] .VPDocAsideOutline .outline-link.active {
-  color: #38bdf8;
+.Layout.subject-eei101 .vp-doc blockquote {
+  border-left: 3px solid #34d399 !important;
+  background: rgba(52, 211, 153, 0.08) !important;
+}
+
+.Layout.subject-eei101 .vp-doc th {
+  background-color: #0e1624 !important;
+  color: #38bdf8 !important;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.Layout.subject-eei101 .vp-doc code {
+  color: #34d399 !important;
+  background-color: rgba(52, 211, 153, 0.12) !important;
+}
+
+/* Prev / Next Pager Cards */
+.Layout.subject-eei101 .pager-link {
+  border-color: rgba(56, 189, 248, 0.22) !important;
+  background: rgba(14, 19, 29, 0.7) !important;
+}
+
+.Layout.subject-eei101 .pager-link:hover {
+  border-color: #38bdf8 !important;
+}
+
+.Layout.subject-eei101 .pager-link .title {
+  color: #38bdf8 !important;
 }

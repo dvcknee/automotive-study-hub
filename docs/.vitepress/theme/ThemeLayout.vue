@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import DefaultTheme from 'vitepress/theme'
 import { useRoute } from 'vitepress'
-import { watchEffect, onMounted } from 'vue'
+import { watch, onMounted } from 'vue'
 
 const { Layout } = DefaultTheme
 const route = useRoute()
@@ -19,7 +19,7 @@ function syncSubjectTheme(path: string) {
 }
 
 onMounted(() => syncSubjectTheme(route.path))
-watchEffect(() => syncSubjectTheme(route.path))
+watch(() => route.path, (newPath) => syncSubjectTheme(newPath), { immediate: true })
 </script>
 
 <template>
