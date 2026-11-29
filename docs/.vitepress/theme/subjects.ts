@@ -52,6 +52,8 @@ export const subjects: SubjectMeta[] = [
     badge: 'Dual-View',
     href: '/dic201/',
     accent: '#818CF8',
+    image: '/images/sec-dic201.jpg',
+    alt: 'Vi mạch logic số và bo mạch FPGA',
     highlights: ['Boolean & K-Map', 'Flip-Flop & Counters', 'CPLD / FPGA · ADC / DAC']
   },
   {
@@ -64,6 +66,8 @@ export const subjects: SubjectMeta[] = [
     badge: 'Mentor Audited',
     href: '/ebs211/',
     accent: '#F43F5E',
+    image: '/images/sec-ebs211.jpg',
+    alt: 'Bo mạch vi điều khiển nhúng ECU ARM Cortex-M4',
     highlights: ['ARM Cortex-M4F · S32K144', 'Clock SCG/PCC & NVIC', 'GPIO · FTM/PWM · SWD']
   },
   {
@@ -90,6 +94,8 @@ export const subjects: SubjectMeta[] = [
     badge: 'Mentor Audited',
     href: '/ebs311/',
     accent: '#10B981',
+    image: '/images/sec-ebs311.jpg',
+    alt: 'Mô-đun ECU ô tô và dây mạng truyền thông CAN Bus',
     highlights: ['CMSIS & Exceptions', 'LPI2C · LPUART · LPSPI', 'FlexCAN (FD) & FreeRTOS']
   },
   {
@@ -102,6 +108,8 @@ export const subjects: SubjectMeta[] = [
     badge: 'Mentor Audited',
     href: '/msa201/',
     accent: '#3B82F6',
+    image: '/images/sec-msa201.jpg',
+    alt: 'Hệ thống treo đa liên kết và cụm phanh mô phỏng động lực học ô tô',
     highlights: ['Multibody Dynamics (MBS)', 'Pacejka Tire & Suspensions', 'Single/Twin Track · FASIM_C++']
   },
   {
@@ -114,6 +122,8 @@ export const subjects: SubjectMeta[] = [
     badge: 'Mentor Audited',
     href: '/aee301/',
     accent: '#F59E0B',
+    image: '/images/sec-aee301.jpg',
+    alt: 'Hệ thống điện tử công suất và quản lý năng lượng BMS trên ô tô',
     highlights: ['CAN Bus · BMS & EMS', 'HVAC & EV Heat Pump', 'ABS / ESP · SRS & ADAS']
   },
   {
@@ -126,6 +136,8 @@ export const subjects: SubjectMeta[] = [
     badge: 'Mentor Audited',
     href: '/peb301/',
     accent: '#06B6D4',
+    image: '/images/sec-peb301.jpg',
+    alt: 'Kit thực hành vi điều khiển nhúng với que đo và mạch nạp J-Link',
     highlights: ['MaaZEDU S32K144 EVB', 'Register-Level Drivers', '4 Mini-Project Labs']
   },
   {
@@ -138,6 +150,8 @@ export const subjects: SubjectMeta[] = [
     badge: 'Mentor Audited',
     href: '/los201/',
     accent: '#84CC16',
+    image: '/images/sec-los201.jpg',
+    alt: 'Bộ điều khiển trung tâm SoC chạy Embedded Linux trên ô tô',
     highlights: ['U-Boot · Kernel · Device Tree', 'VFS / MTD / UBIFS · Yocto', 'IPC · KGDB · PREEMPT_RT']
   },
   {
@@ -150,6 +164,8 @@ export const subjects: SubjectMeta[] = [
     badge: 'Mentor Audited',
     href: '/dgt302/',
     accent: '#EC4899',
+    image: '/images/sec-dgt302.jpg',
+    alt: 'Cảm biến radar/LiDAR ô tô và tín hiệu quang học xử lý số DSP',
     highlights: ['LTI · z-Transform & ROC', 'DFT & Radix-2 FFT', 'FIR / IIR · Multirate · Wiener']
   }
 ]
