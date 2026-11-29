@@ -9,159 +9,182 @@ interface ChapterLink {
 
 interface VehiclePart {
   id: string
+  num: string
   name: string
   enName: string
   tag: string
   color: string
+  x: number // percentage from left on cutaway plate
+  y: number // percentage from top on cutaway plate
   summary: string
   internals: string[]
   keySpec: string
   chapters: ChapterLink[]
 }
 
-const explode = ref(35)
-const flowMode = ref<'mechanical' | 'can'>('mechanical')
+const zoomFocus = ref(false)
 const selectedId = ref<string>('powertrain')
 
 const parts: VehiclePart[] = [
   {
-    id: 'body',
-    name: 'Thân xe & Khí động học',
-    enName: 'Vehicle Body · 6-DoF Cardan Frame',
-    tag: 'CHASSIS',
-    color: '#60A5FA',
-    summary:
-      'Khung vỏ liền khối đóng vai trò hệ quy chiếu trung tâm K_V (6 bậc tự do: x, y, z và 3 góc quay Cardan Yaw ψ, Pitch θ, Roll φ). Hình dáng khí động học quyết định 85% lực cản không khí ở tốc độ cao.',
-    internals: [
-      'Khung chịu lực Monocoque & vùng hấp thụ xung lực',
-      'Hệ trục gắn trên xe K_V (Yaw ψ · Pitch θ · Roll φ)',
-      'Sức cản hình dáng (85%) · Ma sát bề mặt (10%) · Nội tại (5%)'
-    ],
-    keySpec: 'F_Wx = c_x(σ) · A_W · (ρ/2) · v_R²  |  c_x ≈ 0.22–0.35',
-    chapters: [
-      { label: 'ASI101 Ch. 10 — Kỹ thuật thân xe', href: '/asi101/chuong-10' },
-      { label: 'MSA201 Ch. 5 — Động học thân xe 6 DoF', href: '/msa201/chuong-05' },
-      { label: 'MSA201 Ch. 9 — Lực khí động học', href: '/msa201/chuong-09' }
-    ]
-  },
-  {
     id: 'powertrain',
-    name: 'Động cơ & Hệ truyền lực',
-    enName: 'Powertrain · ICE / EV Motor & Drivetrain',
-    tag: 'DRIVETRAIN',
-    color: '#FBD784',
+    num: '01',
+    name: 'Khoang Động cơ, Truyền lực & Trao đổi nhiệt',
+    enName: 'Powertrain · Drive Unit & Heat Exchanger',
+    tag: 'POWERTRAIN',
+    color: '#D97706',
+    x: 29,
+    y: 56,
     summary:
-      'Tạo mô-men xoắn và truyền công suất qua ly hợp đàn hồi xoắn, hộp số, bộ vi sai và bán trục (khớp đồng tốc CV) ra các bánh xe chủ động, trực tiếp chi phối động lực học dọc và độ trượt bánh xe.',
+      'Cụm tạo mô-men xoắn, hệ thống phanh động cơ/tái sinh, bộ trao đổi nhiệt làm mát và cơ cấu truyền lực ra bánh xe chủ động — quyết định trực tiếp động lực học dọc và quản lý nhiệt của xe.',
     internals: [
-      'Động cơ ICE / Mô-tơ điện & Gối tựa thủy lực (Hydrolager)',
-      'Ly hợp ma sát (1 DoF xoắn) & Hộp số (tỉ số truyền i_G)',
-      'Bộ vi sai (Differential) & Khớp đồng tốc CV (Homokinetic)'
+      'Cụm động cơ / mô-tơ truyền động & hộp giảm tốc / hộp số',
+      'Bộ trao đổi nhiệt (Radiator / Heat Exchanger) & bơm tuần hoàn',
+      'Khớp đồng tốc CV (Homokinetic) & gối tựa thủy lực (Hydrolager)'
     ],
-    keySpec: 'M_wheel = M_eng · i_G · i_D · η  |  FWD / RWD / AWD',
+    keySpec: 'M_wheel = M_eng · i_G · i_D · η  |  Thermal & Drivetrain MBS',
     chapters: [
-      { label: 'ASI101 Ch. 3–7 — Động cơ & Truyền lực', href: '/asi101/chuong-03' },
+      { label: 'ASI101 Ch. 3–7 — Động cơ & Hệ truyền lực', href: '/asi101/chuong-03' },
       { label: 'MSA201 Ch. 8 — Mô hình hóa Truyền lực', href: '/msa201/chuong-08' },
       { label: 'AEE301 Ch. 9 — Engine Management (EMS)', href: '/aee301/chuong-09' }
     ]
   },
   {
-    id: 'suspension',
-    name: 'Hệ thống Treo 3D (MBS)',
-    enName: 'Wheel Suspensions · MacPherson & 5-Link',
-    tag: 'SUSPENSION',
-    color: '#38BDF8',
+    id: 'front-brake',
+    num: '02',
+    name: 'Bánh trước, Phanh đĩa & Hệ thống Treo trước',
+    enName: 'Front Wheel, Disc Brake (ABS) & Suspension',
+    tag: 'BRAKE / TIRE',
+    color: '#E11D48',
+    x: 45,
+    y: 74,
     summary:
-      'Kết nối thân xe với 4 bánh xe qua các vòng kín động học (kinematic loops), vừa hấp thụ dao động mặt đường (lò xo + giảm chấn + thanh cân bằng) vừa giữ góc đặt bánh xe (Camber, Toe, Caster) tối ưu.',
+      'Vết tiếp xúc lốp trước chịu đồng thời lực phanh (chiếm ~65–75% lực phanh toàn xe do dịch chuyển tải dọc), lực dẫn hướng lái và dao động nhún thẳng đứng qua hệ thống treo.',
     internals: [
-      'Cầu trước MacPherson / Double Wishbone (giải tường minh)',
-      'Cầu sau Multi-Link / 5-Link (4 vòng kín, giải Newton-Raphson)',
-      'Gối cao su Elasto-kinematics (6-DoF) & Thanh cân bằng Anti-Roll'
+      'Đĩa phanh, cùm phanh thủy lực (Fixed/Floating Caliper) & cảm biến tốc độ ABS',
+      'Mâm xe & lốp hướng kính (Tread, Carcass, Belt, Bead) — mô hình Pacejka',
+      'Góc đặt bánh xe: Camber (γ), Toe (δ), Caster (τ), Scrub Radius (r_r)'
     ],
-    keySpec: 'f = Σ f_Gi − 6·n_L  |  Quarter-Vehicle: m_A z̈_A + d_A Δż + c_A Δz = 0',
+    keySpec: 'M_B = 2·μ·A_piston·r_eff·p_B  |  √(F_x² + F_y²) ≤ μ_max·F_z',
     chapters: [
-      { label: 'ASI101 Ch. 8 — Hệ thống treo', href: '/asi101/chuong-08' },
-      { label: 'MSA201 Ch. 3 — Kutzbach-Grübler & Vòng kín', href: '/msa201/chuong-03' },
-      { label: 'MSA201 Ch. 6 — Mô hình hóa Hệ thống treo', href: '/msa201/chuong-06' }
+      { label: 'ASI101 Ch. 9 — Hệ thống phanh', href: '/asi101/chuong-09' },
+      { label: 'MSA201 Ch. 6 — Hệ thống treo bánh xe', href: '/msa201/chuong-06' },
+      { label: 'MSA201 Ch. 7 — Tiếp xúc Đường–Lốp (Pacejka)', href: '/msa201/chuong-07' }
     ]
   },
   {
-    id: 'brakes',
-    name: 'Phanh, Lốp & Kiểm soát Ổn định',
-    enName: 'Braking (ABS/ESP) & Tire Contact Patch',
-    tag: 'TIRE / ABS',
-    color: '#F43F5E',
+    id: 'console-can',
+    num: '03',
+    name: 'Bảng điều khiển trung tâm & Mạng CAN / ECU',
+    enName: 'Center Instrumentation, CAN Bus & Control Loops',
+    tag: 'CAN / HMI',
+    color: '#059669',
+    x: 48,
+    y: 38,
     summary:
-      'Vết tiếp xúc lốp là giao diện duy nhất truyền lực kéo, phanh và quay vòng xuống mặt đường. Hệ thống phanh đĩa thủy lực kết hợp ABS/ESP điều biến áp suất từng bánh để không vượt giới hạn Vòng tròn Kamm.',
+      'Trung tâm hiển thị thông số vận hành (tốc độ, trạng thái pin, cảnh báo DTC/ABS/SRS) kết nối trực tiếp với mạng CAN Bus (500 kbps) và các ECU điều khiển theo kiến trúc phân lớp AUTOSAR.',
     internals: [
-      'Phanh đĩa thủy lực (M_B = 2·μ·A_piston·r_eff·p_B)',
-      'Mô hình lốp Pacejka Magic Formula (B, C, D, E) & PT1 trễ động',
-      'Vòng tròn bám Kamm: √(F_x² + F_y²) ≤ μ_max · F_z'
+      'Cụm đồng hồ & màn hình trung tâm (CAN Cluster / HUD)',
+      'Mạng CAN_H / CAN_L vi sai (điện trở đầu cuối 2 × 120 Ω = 60 Ω)',
+      'Kiến trúc phần mềm ECU: SWC → RTE → BSW → MCAL'
     ],
-    keySpec: 'y(x) = D · sin(C · arctan(Bx − E(Bx − arctan Bx)))',
+    keySpec: 'CAN 2.0B (500 kbps) / CAN FD  |  ISO 14229 UDS Diagnostics',
     chapters: [
-      { label: 'ASI101 Ch. 9 — Hệ thống phanh', href: '/asi101/chuong-09' },
-      { label: 'MSA201 Ch. 7 — Tiếp xúc Đường–Lốp (Pacejka)', href: '/msa201/chuong-07' },
+      { label: 'AEE301 Ch. 3 — Hệ thống điện & CAN Bus', href: '/aee301/chuong-03' },
+      { label: 'AEE301 Ch. 12 — Instrumentation & HUD', href: '/aee301/chuong-12' },
+      { label: 'EBS311 Ch. 11 — FlexCAN & CAN FD', href: '/ebs311/chuong-11' }
+    ]
+  },
+  {
+    id: 'srs-safety',
+    num: '04',
+    name: 'Túi khí kép (SRS) & An toàn Chủ động ADAS',
+    enName: 'Dual Airbags (SRS), Steering & ADAS Safety',
+    tag: 'SRS / ADAS',
+    color: '#DB2777',
+    x: 57,
+    y: 32,
+    summary:
+      'Hệ thống an toàn bị động (túi khí kép, căng đai khẩn cấp kích hoạt qua cảm biến gia tốc va chạm) kết hợp an toàn chủ động (ABS/ESP, FCW/AEB) và lọc nhiễu tín hiệu cảm biến số.',
+    internals: [
+      'Túi khí kép (Driver/Passenger SRS) & ECU phát hiện va chạm (Crash Sensor)',
+      'Trục lái hấp thụ xung lực & cơ cấu lái thanh răng – bánh răng',
+      'Xử lý tín hiệu cảm biến (Nyquist, lọc FIR/IIR, FFT) & điều khiển ngang'
+    ],
+    keySpec: 'Airbag deployment < 30 ms  |  Single Track: δ = l/R + EG·a_y',
+    chapters: [
+      { label: 'AEE301 Ch. 15 — Comfort & Safety (SRS/ADAS)', href: '/aee301/chuong-15' },
+      { label: 'MSA201 Ch. 10 — Single Track Model', href: '/msa201/chuong-10' },
+      { label: 'DGT302 Ch. 1 — Lấy mẫu & Tín hiệu cảm biến', href: '/dgt302/chuong-01' }
+    ]
+  },
+  {
+    id: 'cabin-body',
+    num: '05',
+    name: 'Khung Cabin, Vỏ xe & Khí động học (6-DoF)',
+    enName: 'Cabin Spaceframe, Body Shell & Aerodynamics',
+    tag: 'CHASSIS',
+    color: '#2563EB',
+    x: 68,
+    y: 50,
+    summary:
+      'Khung cabin cứng vững bảo vệ hành khách và làm hệ quy chiếu trung tâm K_V (6 bậc tự do: 3 tịnh tiến + 3 góc Cardan Yaw/Pitch/Roll). Thiết kế khí động học quyết định 85% sức cản không khí.',
+    internals: [
+      'Khung cabin chịu lực (Spaceframe / Monocoque) & kính chắn gió',
+      'Hệ trục gắn trên xe K_V và ma trận quay Cardan Z-Y-X',
+      'Sức cản hình dáng (85%) · Ma sát bề mặt (10%) · Nội tại (5%)'
+    ],
+    keySpec: 'F_Wx = c_x(σ) · A_W · (ρ/2) · v_R²  |  6-DoF Rigid Body',
+    chapters: [
+      { label: 'ASI101 Ch. 10 — Kỹ thuật thân xe', href: '/asi101/chuong-10' },
+      { label: 'MSA201 Ch. 5 — Động học thân xe 6 DoF', href: '/msa201/chuong-05' },
+      { label: 'MSA201 Ch. 9 — Lực khí động học & Lò xo', href: '/msa201/chuong-09' }
+    ]
+  },
+  {
+    id: 'rear-brake',
+    num: '06',
+    name: 'Phanh bánh sau & Hệ thống Treo cầu sau',
+    enName: 'Rear Brake Assembly & Rear Suspension Kinematics',
+    tag: 'REAR AXLE',
+    color: '#0284C7',
+    x: 75,
+    y: 41,
+    summary:
+      'Cầu sau đảm nhận ổn định hướng khi quay vòng và phanh (phân bố lực phanh EBD tránh khóa cứng bánh sau gây văng đuôi/oversteer). Động học treo cầu sau (Twist-Beam / Multi-Link) kiểm soát độ chụm Toe-in.',
+    internals: [
+      'Cụm phanh bánh sau & phân bố lực phanh trước/sau (tham số n_b)',
+      'Hệ thống treo sau (Twist-Beam / 4-Link / 5-Link) & thanh cân bằng',
+      'Chuyển vị tải ngang (Lateral Load Transfer) trong mô hình 14-DoF Twin Track'
+    ],
+    keySpec: 'M_B,h = n_b · M_B  |  Twin Track: 14 DoF · 9 Rigid Bodies',
+    chapters: [
+      { label: 'MSA201 Ch. 11 — Twin Track Model (14 DoF)', href: '/msa201/chuong-11' },
+      { label: 'MSA201 Ch. 12 — Mô hình Xe 3D (FASIM_C++)', href: '/msa201/chuong-12' },
       { label: 'AEE301 Ch. 14 — Điện gầm ABS / ESP', href: '/aee301/chuong-14' }
     ]
   },
   {
-    id: 'battery',
-    name: 'Ắc quy, Pin HV & Quản lý Năng lượng',
-    enName: 'Battery Pack, BMS & Power Electronics',
-    tag: 'BMS / EV',
-    color: '#F59E0B',
+    id: 'charger-bms',
+    num: '07',
+    name: 'Bộ nạp phụ, Hệ thống Sạc & Quản lý Pin (BMS)',
+    enName: 'Auxiliary Charger, Battery Management & EV Power',
+    tag: 'BMS / CHARGE',
+    color: '#7C3AED',
+    x: 78,
+    y: 28,
     summary:
-      'Cung cấp nguồn 12V cho toàn bộ mạng ECU hoặc nguồn cao áp (400V–800V) cho xe Hybrid/EV. Bộ quản lý pin BMS giám sát liên tục điện áp từng cell, nhiệt độ, SoC/SoH và ngắt rơ-le an toàn khi sự cố.',
+      'Cụm nạp điện phụ trợ, mạch chuyển đổi DC–DC và hệ thống quản lý pin (BMS) giám sát điện áp, dòng điện, nhiệt độ và ước lượng trạng thái sạc (SoC/SoH) trên xe điện/hybrid.',
     internals: [
-      'Cụm cell pin đặt sàn (hạ thấp trọng tâm CoG chống lật)',
-      'Mạch quản lý BMS (Cell Balancing, SoC / SoH Estimation)',
-      'Biến tần Inverter DC–AC & Hệ thống sạc / Bơm nhiệt EV'
+      'Bộ nạp phụ / On-Board Charger & mạch bảo vệ quá áp/quá dòng',
+      'Hệ thống quản lý pin BMS (Cell Balancing, Thermal Control)',
+      'Cung cấp nguồn ổn định 12V cho toàn bộ mạng ECU thân xe'
     ],
-    keySpec: '12V ECU Bus / 400V–800V HV Pack  |  ISO 16750-2',
+    keySpec: '12V Auxiliary Bus · HV Charging & BMS Protection',
     chapters: [
       { label: 'AEE301 Ch. 4 — Ắc quy & BMS', href: '/aee301/chuong-04' },
       { label: 'AEE301 Ch. 5 — Hệ thống sạc', href: '/aee301/chuong-05' },
       { label: 'ASI101 Ch. 13 — Xe Hybrid & Điện', href: '/asi101/chuong-13' }
-    ]
-  },
-  {
-    id: 'can',
-    name: 'Mạng Truyền thông CAN & ECU',
-    enName: 'In-Vehicle Network · CAN Bus & AUTOSAR',
-    tag: 'CAN / ECU',
-    color: '#10B981',
-    summary:
-      'Xương sống thần kinh nối hàng chục ECU (Engine, ABS/ESP, BMS, ADAS, BCM) qua cặp dây xoắn vi sai CAN_H / CAN_L (500 kbps) với cơ chế phân xử không phá hủy theo ID và phân lớp phần mềm chuẩn Classic AUTOSAR.',
-    internals: [
-      'Cặp dây xoắn CAN_H / CAN_L + 2 điện trở đầu cuối 120 Ω (tổng 60 Ω)',
-      'Bộ thu phát Transceiver (SN65HVD230 / TJA1050) & FlexCAN',
-      'Kiến trúc phân lớp: Application SWC → RTE → BSW → MCAL'
-    ],
-    keySpec: 'CAN 2.0B (500 kbps) / CAN FD (2–5 Mbps) · Arbitration by ID',
-    chapters: [
-      { label: 'AEE301 Ch. 3 — Hệ thống điện & CAN Bus', href: '/aee301/chuong-03' },
-      { label: 'EBS311 Ch. 11 — FlexCAN & CAN FD', href: '/ebs311/chuong-11' },
-      { label: 'ASI101 Ch. 18 — Tiêu chuẩn AUTOSAR', href: '/asi101/chuong-18' }
-    ]
-  },
-  {
-    id: 'adas',
-    name: 'Cảm biến ADAS & Xử lý Tín hiệu',
-    enName: 'Radar / Camera / LiDAR & Lateral Control',
-    tag: 'ADAS / DSP',
-    color: '#EC4899',
-    summary:
-      'Thu nhận môi trường xung quanh xe bằng Radar sóng mm, Camera và LiDAR, lọc nhiễu bằng DSP/FFT rồi đưa vào mô hình động lực học xe một vết (Single Track) để tính toán cảnh báo FCW, phanh tự động AEB hoặc giữ làn LKA.',
-    internals: [
-      'Radar 77 GHz (đo khoảng cách & vận tốc Doppler) + Camera kính lái',
-      'Xử lý tín hiệu số: Lấy mẫu Nyquist, lọc FIR/IIR & Radix-2 FFT',
-      'Điều khiển ngang: Góc lái Ackermann & Hệ số tự lái EG'
-    ],
-    keySpec: 'TTC = d / v_rel  |  δ = l/R + EG · a_y  (Understeer EG > 0)',
-    chapters: [
-      { label: 'AEE301 Ch. 15 — An toàn SRS & ADAS', href: '/aee301/chuong-15' },
-      { label: 'MSA201 Ch. 10 — Single Track Model', href: '/msa201/chuong-10' },
-      { label: 'DGT302 Ch. 8 — Radix-2 FFT (Radar DSP)', href: '/dgt302/chuong-08' }
     ]
   }
 ]
@@ -170,233 +193,68 @@ const selectedPart = computed(
   () => parts.find((p) => p.id === selectedId.value) || parts[0]
 )
 
-const t = computed(() => explode.value / 100)
+const stageStyle = computed(() => {
+  if (!zoomFocus.value) {
+    return {
+      transform: 'scale(1)',
+      transformOrigin: '50% 50%'
+    }
+  }
+  return {
+    transform: 'scale(1.55)',
+    transformOrigin: `${selectedPart.value.x}% ${selectedPart.value.y}%`
+  }
+})
 </script>
 
 <template>
   <div class="vx-wrap">
     <!-- Top Controls -->
     <div class="vx-toolbar">
-      <div class="vx-slider-group">
-        <label class="vx-label" for="vx-explode">
-          Tách lớp (Explode View): <strong>{{ explode }}%</strong>
-        </label>
-        <input
-          id="vx-explode"
-          v-model.number="explode"
-          type="range"
-          min="0"
-          max="100"
-          step="1"
-          class="vx-range"
-        />
-        <div class="vx-presets">
-          <button type="button" :class="{ active: explode === 0 }" @click="explode = 0">0% Lắp kín</button>
-          <button type="button" :class="{ active: explode === 40 }" @click="explode = 40">40% X-Ray</button>
-          <button type="button" :class="{ active: explode === 100 }" @click="explode = 100">100% Tách rời</button>
-        </div>
+      <div class="vx-tool-left">
+        <span class="vx-badge-plate">TECHNICAL CUTAWAY PLATE</span>
+        <span class="vx-hint">Bấm trực tiếp vào các điểm số trên mặt cắt ô tô để xem cấu tạo &amp; mở chương học</span>
       </div>
-
-      <div class="vx-flow-toggle">
-        <span class="vx-label">Luồng mô phỏng:</span>
+      <div class="vx-tool-actions">
         <button
           type="button"
-          :class="{ active: flowMode === 'mechanical' }"
-          @click="flowMode = 'mechanical'"
+          class="vx-zoom-btn"
+          :class="{ active: zoomFocus }"
+          @click="zoomFocus = !zoomFocus"
         >
-          ⚙ Lực cơ khí
-        </button>
-        <button
-          type="button"
-          :class="{ active: flowMode === 'can' }"
-          @click="flowMode = 'can'"
-        >
-          ⚡ Mạng CAN / Điện
+          {{ zoomFocus ? '🔍 Đang phóng to chi tiết (1.55x)' : '🔍 Phóng to vào điểm chọn' }}
         </button>
       </div>
     </div>
 
     <!-- Main Workbench -->
     <div class="vx-grid">
-      <!-- Interactive Cutaway SVG Canvas -->
+      <!-- Real Technical Cutaway Image + Precision Hotspots -->
       <div class="vx-canvas-card">
-        <div class="vx-canvas-head">
-          <span>AUTOMOTIVE X-RAY · CLICK BỘ PHẬN ĐỂ XEM CHI TIẾT</span>
-          <span class="vx-badge-live">{{ flowMode === 'mechanical' ? 'TORQUE & LOAD PATH' : 'CAN 500 KBPS BUS' }}</span>
+        <div class="vx-plate-viewport">
+          <div class="vx-plate-stage" :style="stageStyle">
+            <img
+              :src="withBase('/images/vehicle-cutaway.jpg')"
+              alt="Mặt cắt kỹ thuật cấu tạo bên trong ô tô"
+              class="vx-plate-img"
+            />
+
+            <!-- Interactive Hotspot Pins -->
+            <button
+              v-for="p in parts"
+              :key="p.id"
+              type="button"
+              class="vx-hotspot"
+              :class="{ active: selectedId === p.id }"
+              :style="{ left: `${p.x}%`, top: `${p.y}%`, '--pin-col': p.color }"
+              :title="`${p.num} · ${p.name}`"
+              @click="selectedId = p.id"
+            >
+              <span class="vx-hotspot-ring"></span>
+              <span class="vx-hotspot-core">{{ p.num }}</span>
+            </button>
+          </div>
         </div>
-
-        <svg viewBox="0 0 760 440" class="vx-svg" role="img" aria-label="Mô hình tách lớp ô tô tương tác">
-          <defs>
-            <pattern id="vx-grid-bg" width="24" height="24" patternUnits="userSpaceOnUse">
-              <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(148,163,184,0.07)" stroke-width="1" />
-            </pattern>
-            <linearGradient id="vx-body-grad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="rgba(96,165,250,0.22)" />
-              <stop offset="100%" stop-color="rgba(15,38,50,0.45)" />
-            </linearGradient>
-          </defs>
-
-          <rect width="760" height="440" fill="url(#vx-grid-bg)" />
-
-          <!-- Road baseline -->
-          <line x1="40" y1="382" x2="720" y2="382" stroke="rgba(148,163,184,0.28)" stroke-dasharray="8 6" />
-          <text x="695" y="400" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#64748B">
-            ROAD SURFACE · z_S
-          </text>
-
-          <!-- LAYER 1: VEHICLE BODY SHELL (Moves UP on explode) -->
-          <g
-            class="vx-layer"
-            :class="{ selected: selectedId === 'body' }"
-            :transform="`translate(0, ${-t * 58})`"
-            @click="selectedId = 'body'"
-          >
-            <path
-              d="M115 245 L155 182 Q210 132 305 126 L455 126 Q525 130 578 178 L646 196 Q674 206 676 238 L676 266 L622 266 A54 54 0 0 0 514 266 L264 266 A54 54 0 0 0 156 266 L104 266 Q102 252 115 245 Z"
-              fill="url(#vx-body-grad)"
-              stroke="#60A5FA"
-              stroke-width="2"
-            />
-            <!-- Cabin glass -->
-            <path
-              d="M210 184 Q248 144 315 140 L446 140 Q495 144 532 184 Z"
-              fill="rgba(96,165,250,0.12)"
-              stroke="rgba(147,197,253,0.65)"
-              stroke-width="1.4"
-            />
-            <line x1="365" y1="140" x2="352" y2="184" stroke="rgba(147,197,253,0.5)" stroke-width="1.4" />
-            <text x="380" y="114" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#93C5FD">
-              01 · BODY &amp; AERO (6-DoF)
-            </text>
-          </g>
-
-          <!-- LAYER 2: ADAS SENSORS (Moves FRONT-RIGHT on explode) -->
-          <g
-            class="vx-layer"
-            :class="{ selected: selectedId === 'adas' }"
-            :transform="`translate(${t * 36}, ${-t * 28})`"
-            @click="selectedId = 'adas'"
-          >
-            <!-- Windshield camera -->
-            <rect x="492" y="156" width="24" height="14" rx="3" fill="rgba(236,72,153,0.35)" stroke="#EC4899" stroke-width="1.6" />
-            <!-- Front radar -->
-            <rect x="656" y="220" width="16" height="24" rx="3" fill="rgba(236,72,153,0.45)" stroke="#EC4899" stroke-width="1.6" />
-            <!-- Radar fan cone -->
-            <path d="M672 232 L738 198 L738 266 Z" fill="rgba(236,72,153,0.14)" stroke="rgba(236,72,153,0.5)" stroke-dasharray="4 3" />
-            <text x="692" y="186" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#F472B6">
-              07 · ADAS
-            </text>
-          </g>
-
-          <!-- LAYER 3: CAN BUS / ECU NETWORK (Center spine) -->
-          <g
-            class="vx-layer"
-            :class="{ selected: selectedId === 'can' }"
-            :transform="`translate(0, ${-t * 8})`"
-            @click="selectedId = 'can'"
-          >
-            <!-- Central Gateway ECU -->
-            <rect x="378" y="206" width="68" height="32" rx="6" fill="rgba(16,185,129,0.22)" stroke="#10B981" stroke-width="1.8" />
-            <text x="412" y="226" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" fill="#6EE7B7">
-              GW ECU
-            </text>
-            <!-- CAN Bus Trunk -->
-            <path
-              d="M210 222 L378 222 M446 222 L640 222 M412 238 L412 276"
-              stroke="#10B981"
-              stroke-width="2.2"
-              :class="{ 'vx-pulse': flowMode === 'can' }"
-            />
-            <circle cx="210" cy="222" r="5" fill="#10B981" />
-            <circle cx="568" cy="222" r="5" fill="#10B981" />
-            <text x="305" y="212" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" fill="#34D399">
-              06 · CAN BUS 500k
-            </text>
-          </g>
-
-          <!-- LAYER 4: POWERTRAIN / ENGINE & DRIVETRAIN (Moves RIGHT/FRONT slightly) -->
-          <g
-            class="vx-layer"
-            :class="{ selected: selectedId === 'powertrain' }"
-            :transform="`translate(${t * 22}, ${t * 6})`"
-            @click="selectedId = 'powertrain'"
-          >
-            <rect x="520" y="216" width="96" height="54" rx="8" fill="rgba(251,215,132,0.18)" stroke="#FBD784" stroke-width="2" />
-            <text x="568" y="240" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#FDE68A">
-              ICE / MOTOR
-            </text>
-            <text x="568" y="256" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" fill="#FBD784">
-              02 · POWERTRAIN
-            </text>
-            <!-- Driveshaft -->
-            <line
-              x1="210"
-              y1="264"
-              x2="520"
-              y2="254"
-              stroke="#FBD784"
-              stroke-width="3.5"
-              :class="{ 'vx-pulse': flowMode === 'mechanical' }"
-            />
-          </g>
-
-          <!-- LAYER 5: HV BATTERY PACK / BMS (Moves DOWN into floor) -->
-          <g
-            class="vx-layer"
-            :class="{ selected: selectedId === 'battery' }"
-            :transform="`translate(0, ${t * 48})`"
-            @click="selectedId = 'battery'"
-          >
-            <rect x="275" y="274" width="222" height="30" rx="5" fill="rgba(245,158,11,0.2)" stroke="#F59E0B" stroke-width="2" />
-            <line x1="312" y1="274" x2="312" y2="304" stroke="rgba(245,158,11,0.45)" />
-            <line x1="349" y1="274" x2="349" y2="304" stroke="rgba(245,158,11,0.45)" />
-            <line x1="386" y1="274" x2="386" y2="304" stroke="rgba(245,158,11,0.45)" />
-            <line x1="423" y1="274" x2="423" y2="304" stroke="rgba(245,158,11,0.45)" />
-            <line x1="460" y1="274" x2="460" y2="304" stroke="rgba(245,158,11,0.45)" />
-            <text x="386" y="322" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#FBBF24">
-              05 · BATTERY PACK &amp; BMS
-            </text>
-          </g>
-
-          <!-- LAYER 6: SUSPENSIONS (Moves DOWN-OUTWARD) -->
-          <g
-            class="vx-layer"
-            :class="{ selected: selectedId === 'suspension' }"
-            :transform="`translate(0, ${t * 28})`"
-            @click="selectedId = 'suspension'"
-          >
-            <!-- Rear spring/damper -->
-            <path d="M210 236 L210 250 L200 256 L220 264 L200 272 L220 280 L210 286 L210 302" stroke="#38BDF8" stroke-width="2.4" fill="none" />
-            <!-- Front MacPherson strut -->
-            <path d="M568 236 L568 250 L558 256 L578 264 L558 272 L578 280 L568 286 L568 302" stroke="#38BDF8" stroke-width="2.4" fill="none" />
-            <text x="210" y="228" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" fill="#7DD3FC">
-              03 · 5-LINK
-            </text>
-            <text x="568" y="210" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" fill="#7DD3FC">
-              03 · MACPHERSON
-            </text>
-          </g>
-
-          <!-- LAYER 7: WHEELS, TIRES & DISC BRAKES (Moves DOWN toward road) -->
-          <g
-            class="vx-layer"
-            :class="{ selected: selectedId === 'brakes' }"
-            :transform="`translate(0, ${t * 42})`"
-            @click="selectedId = 'brakes'"
-          >
-            <!-- Rear wheel -->
-            <circle cx="210" cy="306" r="46" fill="#09131c" stroke="#94A3B8" stroke-width="4" />
-            <circle cx="210" cy="306" r="24" fill="rgba(244,63,94,0.18)" stroke="#F43F5E" stroke-width="2.5" />
-            <rect x="226" y="294" width="12" height="22" rx="3" fill="#F43F5E" />
-            <!-- Front wheel -->
-            <circle cx="568" cy="306" r="46" fill="#09131c" stroke="#94A3B8" stroke-width="4" />
-            <circle cx="568" cy="306" r="24" fill="rgba(244,63,94,0.18)" stroke="#F43F5E" stroke-width="2.5" />
-            <rect x="584" y="294" width="12" height="22" rx="3" fill="#F43F5E" />
-            <text x="568" y="370" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#FDA4AF">
-              04 · TIRE CONTACT &amp; ABS/ESP BRAKE
-            </text>
-          </g>
-        </svg>
 
         <!-- Quick subsystem selector pills -->
         <div class="vx-pill-row">
@@ -410,14 +268,18 @@ const t = computed(() => explode.value / 100)
             @click="selectedId = p.id"
           >
             <span class="vx-dot"></span>
-            {{ p.tag }}
+            {{ p.num }} · {{ p.tag }}
           </button>
+        </div>
+
+        <div class="vx-plate-note">
+          Kiến trúc tách riêng Asset hình ảnh thật + lớp Hotspot tọa độ — có thể thay thế ảnh cutaway khác hoặc nâng cấp lên mô hình 3D <code>.glb</code> (<code>@google/model-viewer</code> / TresJS) mà không đổi giao diện.
         </div>
       </div>
 
       <!-- Right Technical Inspector -->
       <aside class="vx-inspector" :style="{ '--p-col': selectedPart.color }">
-        <div class="vx-ins-tag">{{ selectedPart.tag }}</div>
+        <div class="vx-ins-tag">{{ selectedPart.num }} · {{ selectedPart.tag }}</div>
         <h3 class="vx-ins-title">{{ selectedPart.name }}</h3>
         <div class="vx-ins-en">{{ selectedPart.enName }}</div>
         <p class="vx-ins-summary">{{ selectedPart.summary }}</p>
@@ -457,7 +319,7 @@ const t = computed(() => explode.value / 100)
 .vx-wrap {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.35rem;
 }
 
 .vx-toolbar {
@@ -465,124 +327,152 @@ const t = computed(() => explode.value / 100)
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 1.25rem;
-  padding: 1.1rem 1.4rem;
+  gap: 1rem;
+  padding: 0.95rem 1.3rem;
   border-radius: 14px;
   background: rgba(15, 34, 46, 0.85);
   border: 1px solid rgba(96, 165, 250, 0.22);
 }
 
-.vx-slider-group {
+.vx-tool-left {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.9rem;
+  gap: 0.85rem;
 }
 
-.vx-label {
+.vx-badge-plate {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.78rem;
-  color: #cbd5e1;
-}
-
-.vx-label strong {
-  color: #fbd784;
-}
-
-.vx-range {
-  width: 170px;
-  accent-color: #fbd784;
-  cursor: pointer;
-}
-
-.vx-presets,
-.vx-flow-toggle {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem;
-}
-
-.vx-presets button,
-.vx-flow-toggle button {
-  padding: 0.36rem 0.72rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #08131a;
+  background: #fbd784;
+  padding: 0.25rem 0.65rem;
   border-radius: 999px;
-  border: 1px solid rgba(148, 163, 184, 0.28);
-  background: rgba(8, 19, 26, 0.75);
-  color: #cbd5e1;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.73rem;
-  cursor: pointer;
-  transition: all 0.18s ease;
 }
 
-.vx-presets button.active,
-.vx-flow-toggle button.active {
+.vx-hint {
+  font-size: 0.86rem;
+  color: #cbd5e1;
+}
+
+.vx-zoom-btn {
+  padding: 0.45rem 0.9rem;
+  border-radius: 9px;
+  border: 1px solid rgba(251, 215, 132, 0.32);
+  background: rgba(8, 19, 26, 0.75);
+  color: #f8fafc;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.vx-zoom-btn.active {
   background: #fbd784;
   border-color: #fbd784;
   color: #08131a;
-  font-weight: 700;
 }
 
 .vx-grid {
   display: grid;
-  grid-template-columns: 1.35fr 0.85fr;
+  grid-template-columns: 1.38fr 0.82fr;
   gap: 1.5rem;
   align-items: start;
 }
 
 .vx-canvas-card {
-  background: #08131c;
-  border: 1px solid rgba(96, 165, 250, 0.22);
+  background: #0c1d28;
+  border: 1px solid rgba(96, 165, 250, 0.24);
   border-radius: 16px;
-  padding: 1.25rem;
+  padding: 1.15rem;
 }
 
-.vx-canvas-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.72rem;
-  color: #94a3b8;
-  margin-bottom: 0.85rem;
+.vx-plate-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.04);
 }
 
-.vx-badge-live {
-  color: #34d399;
-  font-weight: 700;
+.vx-plate-stage {
+  position: relative;
+  width: 100%;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform-origin 0.45s ease;
 }
 
-.vx-svg {
+.vx-plate-img {
+  display: block;
   width: 100%;
   height: auto;
-  display: block;
-  border-radius: 10px;
-  background: #060f17;
-  border: 1px solid rgba(148, 163, 184, 0.12);
+  user-select: none;
+  pointer-events: none;
 }
 
-.vx-layer {
+/* Precision Hotspot Pins */
+.vx-hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  background: transparent;
   cursor: pointer;
-  transition: transform 0.25s ease, opacity 0.2s ease;
+  z-index: 4;
 }
 
-.vx-layer:hover {
-  filter: brightness(1.22);
+.vx-hotspot-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--pin-col);
+  opacity: 0.55;
+  animation: vxPing 2s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
-.vx-layer.selected {
-  filter: drop-shadow(0 0 10px rgba(251, 215, 132, 0.48));
+.vx-hotspot-core {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #0b1d26;
+  border: 2.5px solid var(--pin-col);
+  color: #ffffff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
-.vx-pulse {
-  stroke-dasharray: 10 6;
-  animation: vxDash 1.1s linear infinite;
+.vx-hotspot:hover .vx-hotspot-core {
+  transform: scale(1.16);
 }
 
-@keyframes vxDash {
-  to {
-    stroke-dashoffset: -32;
+.vx-hotspot.active {
+  z-index: 6;
+}
+
+.vx-hotspot.active .vx-hotspot-core {
+  background: var(--pin-col);
+  border-color: #ffffff;
+  transform: scale(1.22);
+}
+
+@keyframes vxPing {
+  75%,
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
   }
 }
 
@@ -597,10 +487,10 @@ const t = computed(() => explode.value / 100)
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.36rem 0.72rem;
+  padding: 0.38rem 0.75rem;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
   color: #cbd5e1;
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.72rem;
@@ -611,7 +501,7 @@ const t = computed(() => explode.value / 100)
 .vx-pill.active,
 .vx-pill:hover {
   border-color: var(--p-col);
-  background: color-mix(in srgb, var(--p-col) 18%, transparent);
+  background: color-mix(in srgb, var(--p-col) 24%, transparent);
   color: #ffffff;
 }
 
@@ -622,9 +512,25 @@ const t = computed(() => explode.value / 100)
   background: var(--p-col);
 }
 
+.vx-plate-note {
+  margin-top: 0.9rem;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: #94a3b8;
+}
+
+.vx-plate-note code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  color: #fbd784;
+  background: rgba(255, 255, 255, 0.06) !important;
+  padding: 0.1rem 0.35rem !important;
+  border-radius: 4px;
+}
+
 .vx-inspector {
-  background: rgba(12, 27, 38, 0.92);
-  border: 1px solid color-mix(in srgb, var(--p-col) 36%, transparent);
+  background: rgba(12, 27, 38, 0.94);
+  border: 1px solid color-mix(in srgb, var(--p-col) 40%, transparent);
   border-top: 3px solid var(--p-col);
   border-radius: 16px;
   padding: 1.5rem;
@@ -632,7 +538,7 @@ const t = computed(() => explode.value / 100)
 
 .vx-ins-tag {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   color: var(--p-col);
@@ -641,7 +547,7 @@ const t = computed(() => explode.value / 100)
 
 .vx-ins-title {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 1.4rem;
+  font-size: 1.35rem;
   font-weight: 700;
   color: #ffffff;
   margin: 0 0 0.25rem;
@@ -651,16 +557,16 @@ const t = computed(() => explode.value / 100)
 
 .vx-ins-en {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   color: #94a3b8;
   margin-bottom: 1rem;
 }
 
 .vx-ins-summary {
-  font-size: 0.93rem;
+  font-size: 0.92rem;
   line-height: 1.7;
   color: #cbd5e1;
-  margin: 0 0 1.25rem;
+  margin: 0 0 1.2rem;
 }
 
 .vx-ins-block {
@@ -685,7 +591,7 @@ const t = computed(() => explode.value / 100)
 }
 
 .vx-ins-spec {
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.2rem;
   padding: 0.8rem 0.95rem;
   border-radius: 10px;
   background: rgba(0, 0, 0, 0.36);
@@ -696,7 +602,7 @@ const t = computed(() => explode.value / 100)
   display: block;
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.78rem;
-  color: var(--p-col);
+  color: #fde047;
   background: transparent !important;
   padding: 0 !important;
   word-break: break-word;
@@ -717,7 +623,7 @@ const t = computed(() => explode.value / 100)
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
   color: #f1f5f9 !important;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   font-weight: 500;
   text-decoration: none !important;
   transition: all 0.18s ease;
@@ -725,7 +631,7 @@ const t = computed(() => explode.value / 100)
 
 .vx-link:hover {
   border-color: var(--p-col);
-  background: color-mix(in srgb, var(--p-col) 14%, transparent);
+  background: color-mix(in srgb, var(--p-col) 18%, transparent);
 }
 
 @media (max-width: 980px) {
