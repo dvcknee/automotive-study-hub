@@ -4,71 +4,25 @@ import { withBase } from 'vitepress'
 import { subjects } from './subjects'
 
 const activeSection = ref('hero')
-const activeSemester = ref<string>('ALL')
 
-const semesters = computed(() => {
-  const unique = Array.from(new Set(subjects.map((s) => s.semester)))
-  return [
-    { key: 'ALL', label: `Tất cả (${subjects.length})` },
-    ...unique.map((sem) => ({
-      key: sem,
-      label: `${sem} (${subjects.filter((s) => s.semester === sem).length})`
-    }))
-  ]
-})
-
-const filteredSubjects = computed(() =>
-  activeSemester.value === 'ALL'
-    ? subjects
-    : subjects.filter((s) => s.semester === activeSemester.value)
+const cards = computed(() =>
+  subjects.map((sub, idx) => {
+    const num = String(idx + 1).padStart(2, '0')
+    return {
+      ...sub,
+      id: `section-${num}`,
+      num,
+      kicker: `${sub.semester.toUpperCase()} · ${sub.code}`,
+      cta: `Mở môn ${sub.code}`,
+      reverse: idx % 2 === 1
+    }
+  })
 )
 
-const sections = [
+const sections = computed(() => [
   { id: 'hero', label: 'Start' },
-  { id: 'section-01', label: '01' },
-  { id: 'section-02', label: '02' },
-  { id: 'section-03', label: '03' },
-  { id: 'section-catalog', label: 'All' }
-]
-
-const cards = [
-  {
-    id: 'section-01',
-    num: '01',
-    kicker: 'KỲ 1 · ASI101',
-    title: 'Introduction to Automotive System',
-    body: 'Hệ thống hóa trọn bộ 18 chương lý thuyết từ nền tảng cơ khí (động cơ, ly hợp, hộp số, trục truyền động) đến tư duy hệ thống ô tô hiện đại. Mỗi chương tách rõ mục tiêu, ý cốt lõi, lỗi hay nhầm và câu hỏi ôn tập.',
-    cta: 'Mở môn ASI101',
-    href: '/asi101/',
-    image: '/images/sec-01.jpg',
-    alt: 'Động cơ và hệ thống truyền lực ô tô',
-    reverse: false
-  },
-  {
-    id: 'section-02',
-    num: '02',
-    kicker: 'KỲ 1 · EEI101',
-    title: 'Electrical & Electronics Engineering',
-    body: 'Trọn bộ 14 chương Điện – Điện tử nền tảng cho kỹ sư ô tô: Cơ sở điện học, Thiết bị đo (DMM/Oscilloscope), Mạch DC/AC, Bán dẫn, Bộ nguồn, Op-Amp, Mạch Logic, Cảm biến và Truyền tín hiệu.',
-    cta: 'Mở môn EEI101',
-    href: '/eei101/',
-    image: '/images/sec-02.jpg',
-    alt: 'Mạch điện và phần cứng kỹ thuật ô tô',
-    reverse: true
-  },
-  {
-    id: 'section-03',
-    num: '03',
-    kicker: 'KỲ 4 · MCE201',
-    title: 'Measurement & Control Engineering',
-    body: 'Hệ thống đo lường, vòng điều khiển kín PID, hàm truyền G(s), đáp ứng tần số và giản đồ Nyquist — thiết kế riêng theo phong cách Swiss Editorial (nền giấy ấm Light Mode) giúp đổi gió khi học.',
-    cta: 'Mở môn MCE201',
-    href: '/mce201/',
-    image: '/images/sec-03.jpg',
-    alt: 'Hệ thống đo lường và điều khiển ô tô',
-    reverse: false
-  }
-]
+  ...cards.value.map((c) => ({ id: c.id, label: c.num }))
+])
 
 let observer: IntersectionObserver | null = null
 
@@ -84,7 +38,7 @@ onMounted(() => {
     { rootMargin: '-35% 0px -45% 0px', threshold: 0.05 }
   )
 
-  sections.forEach((s) => {
+  sections.value.forEach((s) => {
     const el = document.getElementById(s.id)
     if (el && observer) observer.observe(el)
   })
@@ -102,7 +56,7 @@ function scrollTo(id: string) {
 
 <template>
   <div class="mntn-page">
-    <!-- Fixed Right Scroll Progress Rail (MNTN signature) -->
+    <!-- Fixed Right Scroll Progress Rail (Auto-synced with all subjects) -->
     <aside class="mntn-rail" aria-label="Tiến độ cuộn trang">
       <button
         v-for="s in sections"
@@ -128,7 +82,7 @@ function scrollTo(id: string) {
       <div class="mntn-hero-inner">
         <div class="mntn-kicker">
           <span class="mntn-line"></span>
-          <span>AUTOMOTIVE STUDY HUB · FPTU</span>
+          <span>AUTOMOTIVE STUDY HUB · FPTU · {{ subjects.length }} MÔN HỌC</span>
         </div>
 
         <h1 class="mntn-hero-title">
@@ -142,19 +96,19 @@ function scrollTo(id: string) {
         </p>
 
         <div class="mntn-hero-actions">
-          <button type="button" class="mntn-btn-gold" @click="scrollTo('section-catalog')">
-            <span>Khám phá {{ subjects.length }} môn học</span>
-            <span class="mntn-arrow">↓</span>
-          </button>
-          <a class="mntn-scroll-btn" :href="withBase('/asi101/')">
-            <span>Bắt đầu từ ASI101</span>
-            <span class="mntn-down">→</span>
+          <a class="mntn-btn-gold" :href="withBase('/asi101/')">
+            <span>Mở môn ASI101</span>
+            <span class="mntn-arrow">→</span>
           </a>
+          <button type="button" class="mntn-scroll-btn" @click="scrollTo('section-01')">
+            <span>Cuộn xem {{ subjects.length }} môn</span>
+            <span class="mntn-down">↓</span>
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- 3 Alternating Editorial Sections (01, 02, 03) -->
+    <!-- Individual Alternating Editorial Stories (01 .. N, auto-synced from subjects.ts) -->
     <main class="mntn-sections">
       <article
         v-for="card in cards"
@@ -165,76 +119,67 @@ function scrollTo(id: string) {
       >
         <div class="mntn-story-text">
           <div class="mntn-watermark" aria-hidden="true">{{ card.num }}</div>
-          <div class="mntn-kicker">
-            <span class="mntn-line"></span>
+          <div class="mntn-kicker" :style="{ color: card.accent }">
+            <span class="mntn-line" :style="{ backgroundColor: card.accent }"></span>
             <span>{{ card.kicker }}</span>
           </div>
-          <h2 class="mntn-story-title">{{ card.title }}</h2>
+          <h2 class="mntn-story-title">{{ card.name }}</h2>
           <p class="mntn-story-body">{{ card.body }}</p>
-          <a class="mntn-read-more" :href="withBase(card.href)">
+          <a
+            class="mntn-read-more"
+            :href="withBase(card.href)"
+            :style="{ color: `${card.accent} !important` }"
+          >
             <span>{{ card.cta }}</span>
             <span class="mntn-arrow">→</span>
           </a>
         </div>
 
         <div class="mntn-story-media">
-          <div class="mntn-img-frame">
-            <img :src="withBase(card.image)" :alt="card.alt" loading="lazy" />
-          </div>
+          <a
+            v-if="card.image"
+            class="mntn-img-frame mntn-img-link"
+            :href="withBase(card.href)"
+          >
+            <img :src="withBase(card.image)" :alt="card.alt || card.name" loading="lazy" />
+          </a>
+
+          <!-- Bespoke Editorial Poster Frame for subjects without a custom photo -->
+          <a
+            v-else
+            class="mntn-img-frame mntn-poster"
+            :href="withBase(card.href)"
+            :style="{ '--poster-accent': card.accent }"
+          >
+            <div class="mntn-poster-grid" aria-hidden="true"></div>
+            <div class="mntn-poster-glow" aria-hidden="true"></div>
+
+            <div class="mntn-poster-top">
+              <span class="mntn-poster-sem">{{ card.semester }}</span>
+              <span class="mntn-poster-badge">{{ card.badge }}</span>
+            </div>
+
+            <div class="mntn-poster-center">
+              <div class="mntn-poster-num">{{ card.num }}</div>
+              <div class="mntn-poster-code">{{ card.code }}</div>
+              <div class="mntn-poster-short">{{ card.shortName }}</div>
+            </div>
+
+            <div class="mntn-poster-bottom">
+              <div class="mntn-poster-tags">
+                <span v-for="tag in card.highlights" :key="tag" class="mntn-poster-tag">
+                  {{ tag }}
+                </span>
+              </div>
+              <div class="mntn-poster-stats">
+                <span>{{ card.stats }}</span>
+                <span class="mntn-poster-go">Vào học →</span>
+              </div>
+            </div>
+          </a>
         </div>
       </article>
     </main>
-
-    <!-- Full Subject Catalog (Auto-synced from subjects.ts) -->
-    <section id="section-catalog" class="mntn-catalog">
-      <div class="mntn-catalog-head">
-        <div class="mntn-catalog-title-wrap">
-          <div class="mntn-watermark mntn-watermark-cat" aria-hidden="true">04</div>
-          <div class="mntn-kicker">
-            <span class="mntn-line"></span>
-            <span>DANH MỤC TOÀN BỘ MÔN HỌC · {{ subjects.length }} MÔN</span>
-          </div>
-          <h2 class="mntn-story-title">Chọn nhanh Môn học theo Kỳ</h2>
-        </div>
-
-        <div class="mntn-filter-bar" role="tablist" aria-label="Lọc môn học theo học kỳ">
-          <button
-            v-for="sem in semesters"
-            :key="sem.key"
-            type="button"
-            class="mntn-filter-pill"
-            :class="{ active: activeSemester === sem.key }"
-            @click="activeSemester = sem.key"
-          >
-            {{ sem.label }}
-          </button>
-        </div>
-      </div>
-
-      <div class="mntn-catalog-grid">
-        <a
-          v-for="sub in filteredSubjects"
-          :key="sub.code"
-          :href="withBase(sub.href)"
-          class="mntn-sub-card"
-          :style="{ '--card-accent': sub.accent }"
-        >
-          <div class="mntn-sub-top">
-            <span class="mntn-sub-sem">
-              <span class="mntn-sub-dot"></span>
-              {{ sub.semester }} · {{ sub.code }}
-            </span>
-            <span class="mntn-sub-badge">{{ sub.badge }}</span>
-          </div>
-          <h3 class="mntn-sub-name">{{ sub.name }}</h3>
-          <p class="mntn-sub-summary">{{ sub.summary }}</p>
-          <div class="mntn-sub-foot">
-            <span class="mntn-sub-stats">{{ sub.stats }}</span>
-            <span class="mntn-sub-go">Mở môn →</span>
-          </div>
-        </a>
-      </div>
-    </section>
 
     <!-- Editorial Footer -->
     <footer class="mntn-footer">
@@ -280,7 +225,7 @@ function scrollTo(id: string) {
 /* Fixed Right Scroll Rail */
 .mntn-rail {
   position: fixed;
-  right: 2.25rem;
+  right: 2rem;
   top: 50%;
   transform: translateY(-50%);
   z-index: 25;
@@ -293,13 +238,13 @@ function scrollTo(id: string) {
 .mntn-rail-item {
   display: flex;
   align-items: center;
-  gap: 1.1rem;
+  gap: 0.9rem;
   background: transparent;
   border: none;
   padding: 0;
   cursor: pointer;
-  color: rgba(255, 255, 255, 0.52);
-  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.48);
+  font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   transition: color 0.25s ease;
@@ -312,8 +257,8 @@ function scrollTo(id: string) {
 
 .mntn-rail-bar {
   width: 3px;
-  height: 46px;
-  background: rgba(255, 255, 255, 0.25);
+  height: 26px;
+  background: rgba(255, 255, 255, 0.22);
   transition: background-color 0.25s ease;
 }
 
@@ -405,9 +350,7 @@ function scrollTo(id: string) {
   align-items: center;
   gap: 0.75rem;
   padding: 0.9rem 1.75rem;
-  border: none;
   border-radius: 999px;
-  cursor: pointer;
   background-color: #fbd784;
   color: #0b1d26 !important;
   font-weight: 700;
@@ -449,10 +392,10 @@ function scrollTo(id: string) {
   z-index: 3;
   max-width: 1180px;
   margin: -3.5rem auto 0;
-  padding: 0 2rem 6rem;
+  padding: 0 2rem 7rem;
   display: flex;
   flex-direction: column;
-  gap: 9.5rem;
+  gap: 8.5rem;
 }
 
 .mntn-story {
@@ -529,6 +472,7 @@ function scrollTo(id: string) {
 }
 
 .mntn-img-frame {
+  display: block;
   aspect-ratio: 4 / 5;
   width: 100%;
   border-radius: 6px;
@@ -536,6 +480,7 @@ function scrollTo(id: string) {
   border: 1px solid rgba(251, 215, 132, 0.14);
   box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45);
   background: #0f2632;
+  text-decoration: none !important;
 }
 
 .mntn-img-frame img {
@@ -550,162 +495,142 @@ function scrollTo(id: string) {
   transform: scale(1.035);
 }
 
-/* Full Subject Catalog Section */
-.mntn-catalog {
-  position: relative;
-  z-index: 3;
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 2rem 2rem 6.5rem;
-}
-
-.mntn-catalog-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 2rem;
-  margin-bottom: 3rem;
-}
-
-.mntn-catalog-title-wrap {
-  position: relative;
-  padding-left: 4.5rem;
-  padding-top: 2rem;
-}
-
-.mntn-watermark-cat {
-  top: -2rem;
-  left: -0.4rem;
-}
-
-.mntn-filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-}
-
-.mntn-filter-pill {
-  padding: 0.5rem 1rem;
-  border-radius: 999px;
-  border: 1px solid rgba(251, 215, 132, 0.22);
-  background: rgba(15, 38, 50, 0.7);
-  color: #cbd5e1;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.78rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.mntn-filter-pill:hover {
-  border-color: rgba(251, 215, 132, 0.55);
-  color: #ffffff;
-}
-
-.mntn-filter-pill.active {
-  background: #fbd784;
-  border-color: #fbd784;
-  color: #0b1d26;
-}
-
-.mntn-catalog-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
-}
-
-.mntn-sub-card {
+/* Bespoke Editorial Poster Frame (Auto-generated for every subject without a photo) */
+.mntn-poster {
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 1.55rem;
-  border-radius: 12px;
-  background: rgba(15, 38, 50, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-top: 3px solid var(--card-accent);
-  text-decoration: none !important;
-  color: #ffffff !important;
-  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  justify-content: space-between;
+  padding: 2.25rem;
+  background: linear-gradient(155deg, #0d222d 0%, #07131a 60%, #0a1b24 100%);
+  border: 1px solid color-mix(in srgb, var(--poster-accent) 32%, transparent);
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
-.mntn-sub-card:hover {
+.mntn-poster:hover {
   transform: translateY(-4px);
-  border-color: color-mix(in srgb, var(--card-accent) 55%, transparent);
-  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.42);
+  border-color: color-mix(in srgb, var(--poster-accent) 70%, transparent);
+  box-shadow: 0 32px 68px rgba(0, 0, 0, 0.55);
 }
 
-.mntn-sub-top {
+.mntn-poster-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+}
+
+.mntn-poster-glow {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  right: -60px;
+  top: -60px;
+  border-radius: 50%;
+  background: var(--poster-accent);
+  opacity: 0.16;
+  filter: blur(70px);
+  pointer-events: none;
+}
+
+.mntn-poster-top,
+.mntn-poster-center,
+.mntn-poster-bottom {
+  position: relative;
+  z-index: 2;
+}
+
+.mntn-poster-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 0.9rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
-.mntn-sub-sem {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.74rem;
+.mntn-poster-sem {
+  color: var(--poster-accent);
   font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--card-accent);
 }
 
-.mntn-sub-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--card-accent);
-  box-shadow: 0 0 8px var(--card-accent);
-}
-
-.mntn-sub-badge {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.68rem;
-  padding: 0.2rem 0.55rem;
+.mntn-poster-badge {
+  padding: 0.28rem 0.75rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
+  background: color-mix(in srgb, var(--poster-accent) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--poster-accent) 38%, transparent);
+  color: #f8fafc;
+  font-size: 0.7rem;
+}
+
+.mntn-poster-center {
+  text-align: left;
+  margin: auto 0;
+}
+
+.mntn-poster-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--poster-accent) 80%, #ffffff);
+  letter-spacing: 0.24em;
+  margin-bottom: 0.5rem;
+}
+
+.mntn-poster-code {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(3rem, 5.2vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin-bottom: 0.75rem;
+}
+
+.mntn-poster-short {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.35rem;
+  font-style: italic;
   color: #cbd5e1;
 }
 
-.mntn-sub-name {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 1.15rem;
-  font-weight: 700;
-  line-height: 1.32;
-  color: #ffffff;
-  margin: 0 0 0.65rem;
-  border: none !important;
-  padding: 0 !important;
+.mntn-poster-tags {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.4rem;
 }
 
-.mntn-sub-summary {
-  flex: 1;
-  font-size: 0.9rem;
-  line-height: 1.65;
-  color: #b4c7d1;
-  margin: 0 0 1.25rem;
+.mntn-poster-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: #e2e8f0;
+  padding: 0.45rem 0.8rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 3px solid var(--poster-accent);
 }
 
-.mntn-sub-foot {
+.mntn-poster-stats {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-top: 0.85rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-}
-
-.mntn-sub-stats {
+  font-size: 0.78rem;
   color: #94a3b8;
 }
 
-.mntn-sub-go {
-  color: var(--card-accent);
+.mntn-poster-go {
+  color: var(--poster-accent);
   font-weight: 700;
 }
 
@@ -792,26 +717,12 @@ function scrollTo(id: string) {
   }
 
   .mntn-sections {
-    gap: 6rem;
+    gap: 5.5rem;
   }
 
   .mntn-footer-inner {
     grid-template-columns: 1fr;
     gap: 2.5rem;
-  }
-
-  .mntn-catalog-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .mntn-catalog-title-wrap {
-    padding-left: 1.5rem;
-  }
-}
-
-@media (max-width: 640px) {
-  .mntn-catalog-grid {
-    grid-template-columns: 1fr;
   }
 }
 </style>
