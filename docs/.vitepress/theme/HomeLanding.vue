@@ -1,14 +1,34 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { withBase } from 'vitepress'
+import { subjects } from './subjects'
 
 const activeSection = ref('hero')
+const activeSemester = ref<string>('ALL')
+
+const semesters = computed(() => {
+  const unique = Array.from(new Set(subjects.map((s) => s.semester)))
+  return [
+    { key: 'ALL', label: `Tất cả (${subjects.length})` },
+    ...unique.map((sem) => ({
+      key: sem,
+      label: `${sem} (${subjects.filter((s) => s.semester === sem).length})`
+    }))
+  ]
+})
+
+const filteredSubjects = computed(() =>
+  activeSemester.value === 'ALL'
+    ? subjects
+    : subjects.filter((s) => s.semester === activeSemester.value)
+)
 
 const sections = [
   { id: 'hero', label: 'Start' },
   { id: 'section-01', label: '01' },
   { id: 'section-02', label: '02' },
-  { id: 'section-03', label: '03' }
+  { id: 'section-03', label: '03' },
+  { id: 'section-catalog', label: 'All' }
 ]
 
 const cards = [
@@ -122,14 +142,14 @@ function scrollTo(id: string) {
         </p>
 
         <div class="mntn-hero-actions">
-          <a class="mntn-btn-gold" :href="withBase('/asi101/')">
-            <span>Mở môn ASI101</span>
-            <span class="mntn-arrow">→</span>
-          </a>
-          <button type="button" class="mntn-scroll-btn" @click="scrollTo('section-01')">
-            <span>Cuộn xuống</span>
-            <span class="mntn-down">↓</span>
+          <button type="button" class="mntn-btn-gold" @click="scrollTo('section-catalog')">
+            <span>Khám phá {{ subjects.length }} môn học</span>
+            <span class="mntn-arrow">↓</span>
           </button>
+          <a class="mntn-scroll-btn" :href="withBase('/asi101/')">
+            <span>Bắt đầu từ ASI101</span>
+            <span class="mntn-down">→</span>
+          </a>
         </div>
       </div>
     </section>
@@ -165,6 +185,57 @@ function scrollTo(id: string) {
       </article>
     </main>
 
+    <!-- Full Subject Catalog (Auto-synced from subjects.ts) -->
+    <section id="section-catalog" class="mntn-catalog">
+      <div class="mntn-catalog-head">
+        <div class="mntn-catalog-title-wrap">
+          <div class="mntn-watermark mntn-watermark-cat" aria-hidden="true">04</div>
+          <div class="mntn-kicker">
+            <span class="mntn-line"></span>
+            <span>DANH MỤC TOÀN BỘ MÔN HỌC · {{ subjects.length }} MÔN</span>
+          </div>
+          <h2 class="mntn-story-title">Chọn nhanh Môn học theo Kỳ</h2>
+        </div>
+
+        <div class="mntn-filter-bar" role="tablist" aria-label="Lọc môn học theo học kỳ">
+          <button
+            v-for="sem in semesters"
+            :key="sem.key"
+            type="button"
+            class="mntn-filter-pill"
+            :class="{ active: activeSemester === sem.key }"
+            @click="activeSemester = sem.key"
+          >
+            {{ sem.label }}
+          </button>
+        </div>
+      </div>
+
+      <div class="mntn-catalog-grid">
+        <a
+          v-for="sub in filteredSubjects"
+          :key="sub.code"
+          :href="withBase(sub.href)"
+          class="mntn-sub-card"
+          :style="{ '--card-accent': sub.accent }"
+        >
+          <div class="mntn-sub-top">
+            <span class="mntn-sub-sem">
+              <span class="mntn-sub-dot"></span>
+              {{ sub.semester }} · {{ sub.code }}
+            </span>
+            <span class="mntn-sub-badge">{{ sub.badge }}</span>
+          </div>
+          <h3 class="mntn-sub-name">{{ sub.name }}</h3>
+          <p class="mntn-sub-summary">{{ sub.summary }}</p>
+          <div class="mntn-sub-foot">
+            <span class="mntn-sub-stats">{{ sub.stats }}</span>
+            <span class="mntn-sub-go">Mở môn →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
     <!-- Editorial Footer -->
     <footer class="mntn-footer">
       <div class="mntn-footer-inner">
@@ -178,18 +249,10 @@ function scrollTo(id: string) {
         </div>
 
         <div class="mntn-footer-col">
-          <h3>Môn học hiện có</h3>
-          <a :href="withBase('/asi101/')">Kỳ 1 — ASI101 (Automotive Systems)</a>
-          <a :href="withBase('/eei101/')">Kỳ 1 — EEI101 (Electrical &amp; Electronics)</a>
-          <a :href="withBase('/dic201/')">Kỳ 3 — DIC201 (Digital Circuits)</a>
-          <a :href="withBase('/mce201/')">Kỳ 4 — MCE201 (Measurement &amp; Control)</a>
-          <a :href="withBase('/msa201/')">Kỳ 4 — MSA201 (Modeling &amp; Simulation)</a>
-          <a :href="withBase('/aee301/')">Kỳ 5 — AEE301 (Automotive Electricity)</a>
-          <a :href="withBase('/ebs211/')">Kỳ 3 — EBS211 (Embedded Systems)</a>
-          <a :href="withBase('/ebs311/')">Kỳ 4 — EBS311 (Advanced Embedded)</a>
-          <a :href="withBase('/peb301/')">Kỳ 5 — PEB301 (Practice of Embedded)</a>
-          <a :href="withBase('/los201/')">Kỳ 5 — LOS201 (Linux &amp; Open Source)</a>
-          <a :href="withBase('/dgt302/')">Kỳ 5 — DGT302 (Digital Signal Processing)</a>
+          <h3>Môn học hiện có ({{ subjects.length }})</h3>
+          <a v-for="sub in subjects" :key="sub.code" :href="withBase(sub.href)">
+            {{ sub.semester }} — {{ sub.code }} ({{ sub.shortName }})
+          </a>
         </div>
 
         <div class="mntn-footer-col">
@@ -342,7 +405,9 @@ function scrollTo(id: string) {
   align-items: center;
   gap: 0.75rem;
   padding: 0.9rem 1.75rem;
+  border: none;
   border-radius: 999px;
+  cursor: pointer;
   background-color: #fbd784;
   color: #0b1d26 !important;
   font-weight: 700;
@@ -485,6 +550,165 @@ function scrollTo(id: string) {
   transform: scale(1.035);
 }
 
+/* Full Subject Catalog Section */
+.mntn-catalog {
+  position: relative;
+  z-index: 3;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2rem 2rem 6.5rem;
+}
+
+.mntn-catalog-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.mntn-catalog-title-wrap {
+  position: relative;
+  padding-left: 4.5rem;
+  padding-top: 2rem;
+}
+
+.mntn-watermark-cat {
+  top: -2rem;
+  left: -0.4rem;
+}
+
+.mntn-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.mntn-filter-pill {
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 215, 132, 0.22);
+  background: rgba(15, 38, 50, 0.7);
+  color: #cbd5e1;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mntn-filter-pill:hover {
+  border-color: rgba(251, 215, 132, 0.55);
+  color: #ffffff;
+}
+
+.mntn-filter-pill.active {
+  background: #fbd784;
+  border-color: #fbd784;
+  color: #0b1d26;
+}
+
+.mntn-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.mntn-sub-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.55rem;
+  border-radius: 12px;
+  background: rgba(15, 38, 50, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 3px solid var(--card-accent);
+  text-decoration: none !important;
+  color: #ffffff !important;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.mntn-sub-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--card-accent) 55%, transparent);
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.42);
+}
+
+.mntn-sub-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.mntn-sub-sem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--card-accent);
+}
+
+.mntn-sub-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--card-accent);
+  box-shadow: 0 0 8px var(--card-accent);
+}
+
+.mntn-sub-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+}
+
+.mntn-sub-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.32;
+  color: #ffffff;
+  margin: 0 0 0.65rem;
+  border: none !important;
+  padding: 0 !important;
+}
+
+.mntn-sub-summary {
+  flex: 1;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: #b4c7d1;
+  margin: 0 0 1.25rem;
+}
+
+.mntn-sub-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+}
+
+.mntn-sub-stats {
+  color: #94a3b8;
+}
+
+.mntn-sub-go {
+  color: var(--card-accent);
+  font-weight: 700;
+}
+
 /* Footer */
 .mntn-footer {
   border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -574,6 +798,20 @@ function scrollTo(id: string) {
   .mntn-footer-inner {
     grid-template-columns: 1fr;
     gap: 2.5rem;
+  }
+
+  .mntn-catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mntn-catalog-title-wrap {
+    padding-left: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .mntn-catalog-grid {
+    grid-template-columns: 1fr;
   }
 }
 </style>
