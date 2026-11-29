@@ -8,37 +8,37 @@ Personal study notes and exam-prep hub for **Digital Automotive Technology** cou
 
 ---
 
-## Core Automotive Subjects (12 Courses)
+## Core Automotive Subjects (12 Courses · 150 Chapters · 460 MCQs)
 
 > **Scope note:** This hub intentionally curates only core **Digital Automotive & Embedded Engineering** courses from the curriculum (general education and foundational software engineering courses are omitted, which is why semester numbers are non-consecutive).
 
 ### 1. Vehicle Systems & Dynamics
 | Code | Subject | Term | Contents |
 | :---: | :--- | :---: | :--- |
-| **ASI101** | Introduction to Automotive System | Sem 1 | 18 chapters + formula appendix |
-| **MSA201** | Modeling & Simulation for Automotive Systems | Sem 4 | 13 chapters, 65 practice MCQs |
+| [**ASI101**](https://dvcknee.github.io/automotive-study-hub/asi101/) | Introduction to Automotive System | Sem 1 | 18 chapters + formula appendix |
+| [**MSA201**](https://dvcknee.github.io/automotive-study-hub/msa201/) | Modeling & Simulation for Automotive Systems | Sem 4 | 13 chapters, 65 practice MCQs |
 
 ### 2. Electrical, Circuits & Control
 | Code | Subject | Term | Contents |
 | :---: | :--- | :---: | :--- |
-| **EEI101** | Electrical & Electronics Engineering | Sem 1 | 14 chapters |
-| **DIC201** | Digital Circuits | Sem 3 | 14 chapters (notes + slide viewer) |
-| **MCE201** | Measurement & Control Engineering | Sem 4 | 12 chapters |
-| **AEE301** | Automotive Electricity & Electronics | Sem 5 | 15 chapters, 75 practice MCQs |
+| [**EEI101**](https://dvcknee.github.io/automotive-study-hub/eei101/) | Electrical & Electronics Engineering | Sem 1 | 14 chapters |
+| [**DIC201**](https://dvcknee.github.io/automotive-study-hub/dic201/) | Digital Circuits | Sem 3 | 14 chapters (notes + slide viewer) |
+| [**MCE201**](https://dvcknee.github.io/automotive-study-hub/mce201/) | Measurement & Control Engineering | Sem 4 | 12 chapters |
+| [**AEE301**](https://dvcknee.github.io/automotive-study-hub/aee301/) | Automotive Electricity & Electronics | Sem 5 | 15 chapters, 75 practice MCQs |
 
 ### 3. Embedded Systems, RTOS & Classic AUTOSAR
 | Code | Subject | Term | Contents |
 | :---: | :--- | :---: | :--- |
-| **EBS211** | Embedded Systems (NXP S32K144 / ARM Cortex-M4F) | Sem 3 | 9 chapters, 45 practice MCQs |
-| **EBS311** | Advanced Embedded Systems (FlexCAN & FreeRTOS) | Sem 4 | 12 chapters, 60 practice MCQs |
-| **PEB301** | Practice of Embedded System (MaaZEDU S32K144) | Sem 5 | 7 lab modules, 35 practice MCQs |
-| **ATS301** | AUTOSAR Design and Modeling (Classic AUTOSAR) | Sem 6 | 5 parts (S1–60 + 30 CQs), 25 practice MCQs |
+| [**EBS211**](https://dvcknee.github.io/automotive-study-hub/ebs211/) | Embedded Systems (NXP S32K144 / ARM Cortex-M4F) | Sem 3 | 9 chapters, 45 practice MCQs |
+| [**EBS311**](https://dvcknee.github.io/automotive-study-hub/ebs311/) | Advanced Embedded Systems (FlexCAN & FreeRTOS) | Sem 4 | 12 chapters, 60 practice MCQs |
+| [**PEB301**](https://dvcknee.github.io/automotive-study-hub/peb301/) | Practice of Embedded System (MaaZEDU S32K144) | Sem 5 | 7 lab modules, 35 practice MCQs |
+| [**ATS301**](https://dvcknee.github.io/automotive-study-hub/ats301/) | AUTOSAR Design and Modeling (Classic AUTOSAR) | Sem 6 | 5 parts (S1–60 + 30 CQs), 25 practice MCQs |
 
 ### 4. Embedded Linux & Signal Processing
 | Code | Subject | Term | Contents |
 | :---: | :--- | :---: | :--- |
-| **LOS201** | Linux & Open Source Platform (Yocto / PREEMPT_RT) | Sem 5 | 19 chapters, 95 practice MCQs |
-| **DGT302** | Digital Signal Processing (Proakis & Manolakis) | Sem 5 | 12 chapters, 60 practice MCQs |
+| [**LOS201**](https://dvcknee.github.io/automotive-study-hub/los201/) | Linux & Open Source Platform (Yocto / PREEMPT_RT) | Sem 5 | 19 chapters, 95 practice MCQs |
+| [**DGT302**](https://dvcknee.github.io/automotive-study-hub/dgt302/) | Digital Signal Processing (Proakis & Manolakis) | Sem 5 | 12 chapters, 60 practice MCQs |
 
 ---
 
@@ -47,17 +47,19 @@ Personal study notes and exam-prep hub for **Digital Automotive Technology** cou
 - **Framework:** VitePress + Vue 3
 - **Math rendering:** Built-in LaTeX math (`markdown.math: true`) for equations and transforms
 - **Theming:** Per-subject scoped CSS (`docs/.vitepress/theme/subject-*.css`) switched via `ThemeLayout.vue`
-- **Homepage sync:** `docs/.vitepress/theme/subjects.ts` drives the homepage subject sections and footer
-- **Search & Deploy:** Local full-text search (`Ctrl + K`) and automatic GitHub Pages deployment via GitHub Actions
+- **Homepage sync:** `docs/.vitepress/theme/subjects.ts` drives all 12 homepage subject sections, scroll rail, and footer
+- **Search, CI/CD & Security:** Local full-text search (`Ctrl + K`), automated GitHub Pages deployment with least-privilege permissions, strict CSP/iframe sandboxing, and weekly Dependabot updates
 
 ```text
 automotive-study-hub/
-├── .github/workflows/       # GitHub Pages deploy workflow
+├── .github/
+│   ├── dependabot.yml       # Weekly npm & GitHub Actions security checks
+│   └── workflows/           # Least-privilege GitHub Pages deploy workflow
 └── docs/
     ├── .vitepress/
-    │   ├── config.mts       # Nav, sidebars, and subject page classes
+    │   ├── config.mts       # Nav, sidebars, CSP headers & subject page classes
     │   └── theme/           # subjects.ts, HomeLanding.vue, SubjectLanding.vue, subject-*.css
-    ├── public/images/       # Cover images for homepage sections
+    ├── public/images/       # Cover photography for all 12 homepage sections
     └── <subject-code>/      # Chapter markdown files & subject index pages
 ```
 
