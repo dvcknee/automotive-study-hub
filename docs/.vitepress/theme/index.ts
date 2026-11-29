@@ -18,6 +18,7 @@ import './subject-peb301.css'
 import './subject-los201.css'
 import './subject-dgt302.css'
 import './subject-msa201.css'
+import './subject-ats301.css'
 
 export default {
   extends: DefaultTheme,

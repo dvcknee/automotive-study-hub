@@ -1,6 +1,6 @@
 export interface SubjectMeta {
   code: string
-  semester: 'Kỳ 1' | 'Kỳ 3' | 'Kỳ 4' | 'Kỳ 5'
+  semester: 'Kỳ 1' | 'Kỳ 3' | 'Kỳ 4' | 'Kỳ 5' | 'Kỳ 6'
   name: string
   shortName: string
   body: string
@@ -167,5 +167,19 @@ export const subjects: SubjectMeta[] = [
     image: '/images/sec-dgt302.jpg',
     alt: 'Cảm biến radar/LiDAR ô tô và tín hiệu quang học xử lý số DSP',
     highlights: ['LTI · z-Transform & ROC', 'DFT & Radix-2 FFT', 'FIR / IIR · Multirate · Wiener']
+  },
+  {
+    code: 'ATS301',
+    semester: 'Kỳ 6',
+    name: 'AUTOSAR Design and Modeling',
+    shortName: 'AUTOSAR Design & Modeling',
+    body: 'Trọn bộ 4 học phần Classic AUTOSAR (Sessions 1–60) kèm bộ Constructive Questions: Kiến trúc 3 lớp ASW/RTE/BSW/MCAL, mô hình hóa SWC/VFB/ARXML, lập lịch đa nhiệm OSEK/AUTOSAR OS (RMS, ISR CAT1/2, PCP), chẩn đoán UDS ISO 14229 (DCM/DEM/FiM), bộ nhớ NvM/FEE và tích hợp hệ thống ECU.',
+    stats: '5 phần (S1–60 + CQ) · 25 MCQ',
+    badge: 'Reviewed',
+    href: '/ats301/',
+    accent: '#8B5CF6',
+    image: '/images/sec-ats301.jpg',
+    alt: 'Kiến trúc bộ điều khiển điện tử ECU chuẩn Classic AUTOSAR',
+    highlights: ['ASW / RTE / BSW / MCAL', 'AUTOSAR OS · RMS & PCP', 'UDS (DCM/DEM) · NvM/FEE']
   }
 ]

@@ -8,7 +8,7 @@ Personal study notes and exam-prep hub for **Digital Automotive Technology** cou
 
 ---
 
-## Core Automotive Subjects (11 Courses)
+## Core Automotive Subjects (12 Courses)
 
 > **Scope note:** This hub intentionally curates only core **Digital Automotive & Embedded Engineering** courses from the curriculum (general education and foundational software engineering courses are omitted, which is why semester numbers are non-consecutive).
 
@@ -26,12 +26,13 @@ Personal study notes and exam-prep hub for **Digital Automotive Technology** cou
 | **MCE201** | Measurement & Control Engineering | Sem 4 | 12 chapters |
 | **AEE301** | Automotive Electricity & Electronics | Sem 5 | 15 chapters, 75 practice MCQs |
 
-### 3. Embedded Systems & RTOS (NXP S32K144 / ARM Cortex-M4F)
+### 3. Embedded Systems, RTOS & Classic AUTOSAR
 | Code | Subject | Term | Contents |
 | :---: | :--- | :---: | :--- |
-| **EBS211** | Embedded Systems | Sem 3 | 9 chapters, 45 practice MCQs |
+| **EBS211** | Embedded Systems (NXP S32K144 / ARM Cortex-M4F) | Sem 3 | 9 chapters, 45 practice MCQs |
 | **EBS311** | Advanced Embedded Systems (FlexCAN & FreeRTOS) | Sem 4 | 12 chapters, 60 practice MCQs |
 | **PEB301** | Practice of Embedded System (MaaZEDU S32K144) | Sem 5 | 7 lab modules, 35 practice MCQs |
+| **ATS301** | AUTOSAR Design and Modeling (Classic AUTOSAR) | Sem 6 | 5 parts (S1–60 + 30 CQs), 25 practice MCQs |
 
 ### 4. Embedded Linux & Signal Processing
 | Code | Subject | Term | Contents |

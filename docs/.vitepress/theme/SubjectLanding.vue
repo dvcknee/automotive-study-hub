@@ -32,7 +32,7 @@ const props = defineProps<{
   diagramTag: string
   diagramFootLeft: string
   diagramFootRight: string
-  diagramType: 'ebs211' | 'ebs311' | 'peb301' | 'los201' | 'dgt302' | 'msa201'
+  diagramType: 'ebs211' | 'ebs311' | 'peb301' | 'los201' | 'dgt302' | 'msa201' | 'ats301'
   blocks: ModuleBlock[]
 }>()
 </script>
@@ -168,6 +168,27 @@ const props = defineProps<{
           <text x="210" y="104" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#CBD5E1">SINGLE / TWIN TRACK · 3D MBS</text>
           <text x="102" y="154" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" fill="#94A3B8">REAR AXLE (l_h)</text>
           <text x="318" y="154" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" fill="#94A3B8">FRONT AXLE (l_v)</text>
+        </svg>
+
+        <!-- ATS301: Classic AUTOSAR 3-Layer Stack -->
+        <svg v-else-if="props.diagramType === 'ats301'" viewBox="0 0 420 165" class="sub-svg" fill="none">
+          <rect x="24" y="12" width="112" height="32" rx="6" stroke="#8B5CF6" stroke-width="1.8" fill="rgba(139,92,246,0.16)" />
+          <text x="80" y="32" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" fill="#DDD6FE">SWC · Sensor</text>
+          <rect x="154" y="12" width="112" height="32" rx="6" stroke="#8B5CF6" stroke-width="1.8" fill="rgba(139,92,246,0.16)" />
+          <text x="210" y="32" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" fill="#DDD6FE">SWC · Control</text>
+          <rect x="284" y="12" width="112" height="32" rx="6" stroke="#8B5CF6" stroke-width="1.8" fill="rgba(139,92,246,0.16)" />
+          <text x="340" y="32" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" fill="#DDD6FE">SWC · Monitor</text>
+
+          <rect x="24" y="54" width="372" height="24" rx="6" stroke="#F59E0B" stroke-width="1.8" fill="rgba(245,158,11,0.16)" />
+          <text x="210" y="70" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#FDE68A">RUNTIME ENVIRONMENT (RTE) · Rte_Read / Write / Call</text>
+
+          <rect x="24" y="88" width="280" height="26" rx="6" stroke="#A78BFA" fill="rgba(139,92,246,0.1)" />
+          <text x="164" y="105" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#E9D5FF">BSW: OS · COM · DCM/DEM · NvM/FEE</text>
+          <rect x="312" y="88" width="84" height="58" rx="6" stroke="#F59E0B" stroke-dasharray="4 2" fill="rgba(245,158,11,0.08)" />
+          <text x="354" y="121" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" fill="#FCD34D">CDD</text>
+
+          <rect x="24" y="122" width="280" height="24" rx="6" stroke="rgba(148,163,184,0.45)" fill="rgba(255,255,255,0.04)" />
+          <text x="164" y="138" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#CBD5E1">EAL (IoHwAb/CanIf) · MCAL (Can/Adc/Fls)</text>
         </svg>
 
         <!-- DGT302: FFT Spectrum & Pole-Zero Unit Circle -->

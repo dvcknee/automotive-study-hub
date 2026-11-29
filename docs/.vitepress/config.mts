@@ -31,6 +31,8 @@ export default defineConfig({
       pageData.frontmatter.pageClass = 'subject-dgt302'
     } else if (pageData.relativePath.startsWith('msa201/')) {
       pageData.frontmatter.pageClass = 'subject-msa201'
+    } else if (pageData.relativePath.startsWith('ats301/')) {
+      pageData.frontmatter.pageClass = 'subject-ats301'
     } else if (pageData.relativePath.startsWith('asi101/')) {
       pageData.frontmatter.pageClass = 'subject-asi101'
     }
@@ -85,7 +87,8 @@ export default defineConfig({
           { text: 'Kỳ 5 — AEE301 (Automotive Electricity)', link: '/aee301/' },
           { text: 'Kỳ 5 — PEB301 (Practice of Embedded)', link: '/peb301/' },
           { text: 'Kỳ 5 — LOS201 (Linux & Open Source)', link: '/los201/' },
-          { text: 'Kỳ 5 — DGT302 (Digital Signal Processing)', link: '/dgt302/' }
+          { text: 'Kỳ 5 — DGT302 (Digital Signal Processing)', link: '/dgt302/' },
+          { text: 'Kỳ 6 — ATS301 (AUTOSAR Design & Modeling)', link: '/ats301/' }
         ]
       },
       { text: 'Phụ lục Công thức', link: '/asi101/phu-luc-a' }
@@ -493,6 +496,26 @@ export default defineConfig({
             { text: 'Ch. 11 — Twin Track Models (14 DoF)', link: '/msa201/chuong-11' },
             { text: 'Ch. 12 — 3D Complete Vehicle Models', link: '/msa201/chuong-12' },
             { text: 'Ch. 13 — Complex Complete Vehicle', link: '/msa201/chuong-13' }
+          ]
+        }
+      ],
+      '/ats301/': [
+        { text: 'ATS301 — Mở đầu', items: [{ text: 'Tổng quan môn ATS301', link: '/ats301/' }] },
+        {
+          text: '01 · Architecture & RTOS',
+          collapsed: false,
+          items: [
+            { text: 'Ch. 1 — Classic AUTOSAR & SWC (S1–15)', link: '/ats301/chuong-01' },
+            { text: 'Ch. 2 — RTOS & Multitasking (S16–36)', link: '/ats301/chuong-02' }
+          ]
+        },
+        {
+          text: '02 · Diagnostics, NvM & Integration',
+          collapsed: false,
+          items: [
+            { text: 'Ch. 3 — Diagnostics & NvM Stack (S37–50)', link: '/ats301/chuong-03' },
+            { text: 'Ch. 4 — System Integration (S51–60)', link: '/ats301/chuong-04' },
+            { text: 'Ch. 5 — Constructive Questions & Review', link: '/ats301/chuong-05' }
           ]
         }
       ]
