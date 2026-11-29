@@ -25,40 +25,40 @@ interface CadModelItem {
 }
 
 const ready = ref(false)
-const activeModelId = ref<string>('buggy')
+const activeModelId = ref<string>('ferrari')
 const autoRotate = ref<boolean>(true)
 const playAnim = ref<boolean>(true)
-const currentOrbit = ref<string>('35deg 72deg auto')
+const currentOrbit = ref<string>('42deg 74deg auto')
 const viewerRef = ref<HTMLElement | null>(null)
 
 const models: CadModelItem[] = [
   {
-    id: 'buggy',
+    id: 'ferrari',
     num: '01',
-    name: 'Khung gầm & Hệ thống Treo Ô tô 3D',
-    enName: '3D Mechanical Vehicle · Exposed Chassis & Suspension',
+    name: 'Ô tô 3D Thực tế (Ferrari 458 Italia)',
+    enName: 'Real 3D Vehicle · Body, Brakes, Wheels & Cockpit',
     tag: 'VEHICLE 3D',
-    src: '/models/buggy.glb',
-    license: 'Khronos glTF Sample Assets (Open CAD)',
+    src: '/models/ferrari.glb',
+    license: 'Three.js Official Sample (MIT)',
     animated: false,
-    defaultOrbit: '38deg 72deg auto',
+    defaultOrbit: '42deg 74deg auto',
     cameraPresets: [
-      { label: 'Góc 3/4 chuẩn', orbit: '38deg 72deg auto' },
+      { label: 'Góc 3/4 chuẩn', orbit: '42deg 74deg auto' },
       { label: 'Mặt bên (Side)', orbit: '90deg 82deg auto' },
-      { label: 'Từ trên (Top)', orbit: '0deg 12deg auto' },
-      { label: 'Cầu trước / Lái', orbit: '-25deg 78deg 72%' }
+      { label: 'Cụm phanh & Bánh', orbit: '65deg 84deg 62%' },
+      { label: 'Từ trên (Aero)', orbit: '0deg 16deg auto' }
     ],
     summary:
-      'Mô hình CAD 3D thật với kết cấu khung ống lộ thiên giúp quan sát trực tiếp hệ thống treo, cơ cấu lái, bánh xe, trục truyền động và bố cục 6 bậc tự do của thân xe trong không gian 3D (xoay 360°, phóng to/thu nhỏ bằng chuột).',
+      'Mô hình 3D ô tô thực tế tỉ lệ chuẩn (Ferrari 458 Italia) với đầy đủ thân vỏ khí động học, cụm đĩa phanh – cùm phanh, lốp/mâm xe, khoang lái vô-lăng và kính chắn gió. Kéo chuột để xoay 360° hoặc cuộn để phóng to sát cụm phanh và nội thất.',
     internals: [
-      'Khung gầm chịu lực 6 DoF (Yaw ψ, Pitch θ, Roll φ)',
-      'Hệ thống treo độc lập, đòn treo và liên kết vòng kín (Kinematic Loops)',
-      'Cơ cấu dẫn hướng lái cầu trước & phân bố tải trọng 4 bánh (Twin Track)'
+      'Thân xe khí động học 6 DoF (Yaw ψ, Pitch θ, Roll φ · sức cản hình dáng 85%)',
+      'Cụm bánh xe, đĩa phanh thông gió & cùm phanh (ABS / ESP · Vòng tròn Kamm)',
+      'Khoang lái trung tâm, vô-lăng & bố cục 4 bánh độc lập (14-DoF Twin Track)'
     ],
-    keySpec: 'f = Σ f_Gi − 6·n_L  |  14-DoF Twin Track · 3D MBS',
+    keySpec: 'F_Wx = c_x·A_W·(ρ/2)·v²  |  √(F_x² + F_y²) ≤ μ_max·F_z',
     chapters: [
-      { label: 'ASI101 Ch. 8 — Hệ thống treo ô tô', href: '/asi101/chuong-08' },
-      { label: 'MSA201 Ch. 6 — Mô hình hóa Hệ thống treo', href: '/msa201/chuong-06' },
+      { label: 'ASI101 Ch. 9–10 — Phanh & Kỹ thuật thân xe', href: '/asi101/chuong-10' },
+      { label: 'MSA201 Ch. 5 — Động học thân xe 6 DoF', href: '/msa201/chuong-05' },
       { label: 'MSA201 Ch. 11 — Twin Track Model (14 DoF)', href: '/msa201/chuong-11' }
     ]
   },
@@ -144,7 +144,10 @@ function setOrbit(orbit: string) {
 }
 
 onMounted(async () => {
-  await import('@google/model-viewer')
+  const mod = await import('@google/model-viewer')
+  if (mod?.ModelViewerElement) {
+    ;(mod.ModelViewerElement as any).dracoDecoderLocation = withBase('/draco/')
+  }
   ready.value = true
 })
 </script>
