@@ -88,6 +88,7 @@ export default defineConfig({
           { text: 'Kỳ 5 — DGT302 (Digital Signal Processing)', link: '/dgt302/' }
         ]
       },
+      { text: 'Interactive Lab', link: '/lab/' },
       { text: 'Phụ lục Công thức', link: '/asi101/phu-luc-a' }
     ],
     sidebar: {
