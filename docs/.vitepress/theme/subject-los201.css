@@ -1,0 +1,78 @@
+/* ==========================================================================
+   Subject Theme: LOS201 — Embedded Linux Terminal Lime / Charcoal Dark
+   Palette: Terminal Charcoal (#0B0F0A) + Kernel Lime (#84CC16) + Stdout Cyan (#22D3EE)
+   ========================================================================== */
+
+.Layout.subject-los201,
+html[data-subject="los201"],
+html[data-subject="los201"].dark {
+  --vp-c-bg: #0b0f0a !important;
+  --vp-c-bg-alt: #070a06 !important;
+  --vp-c-bg-elv: #131a11 !important;
+  --vp-c-bg-soft: #1a2417 !important;
+
+  --vp-c-brand-1: #84cc16 !important;
+  --vp-c-brand-2: #a3e635 !important;
+  --vp-c-brand-3: #65a30d !important;
+  --vp-c-brand-soft: rgba(132, 204, 22, 0.16) !important;
+
+  --vp-c-text-1: #f7fee7 !important;
+  --vp-c-text-2: #cbd5e1 !important;
+  --vp-c-text-3: #a3e635 !important;
+
+  --vp-c-border: rgba(132, 204, 22, 0.22) !important;
+  --vp-c-divider: rgba(132, 204, 22, 0.14) !important;
+  --vp-nav-bg-color: rgba(11, 15, 10, 0.9) !important;
+  --vp-sidebar-bg-color: #080c07 !important;
+  --vp-code-block-bg: #060805 !important;
+
+  background-color: #0b0f0a !important;
+}
+
+.Layout.subject-los201 .VPNavBar {
+  background-color: rgba(11, 15, 10, 0.92) !important;
+  border-bottom: 1px solid rgba(132, 204, 22, 0.2) !important;
+}
+
+.Layout.subject-los201 .VPNavBarTitle .title {
+  font-family: 'JetBrains Mono', monospace !important;
+  letter-spacing: 0.08em;
+  color: #84cc16 !important;
+}
+
+.Layout.subject-los201 .VPContent,
+.Layout.subject-los201 .VPDoc {
+  background-color: #0b0f0a !important;
+  background-image:
+    radial-gradient(circle at 82% 8%, rgba(132, 204, 22, 0.08), transparent 40%),
+    radial-gradient(circle at 12% 85%, rgba(34, 211, 238, 0.06), transparent 36%);
+}
+
+.Layout.subject-los201 .VPSidebar {
+  background-color: #080c07 !important;
+  border-right: 1px solid rgba(132, 204, 22, 0.16) !important;
+}
+
+.Layout.subject-los201 .VPSidebarItem.level-0 > .item > .text {
+  font-family: 'JetBrains Mono', monospace !important;
+  color: #84cc16 !important;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+}
+
+.Layout.subject-los201 .VPSidebarItem.is-active > .item > .link > .text {
+  color: #22d3ee !important;
+  font-weight: 700;
+}
+
+.Layout.subject-los201 .VPDocAsideOutline .outline-link.active { color: #84cc16 !important; }
+.Layout.subject-los201 .VPDocAsideOutline .outline-marker { background-color: #84cc16 !important; }
+.Layout.subject-los201 .vp-doc h1 { font-family: 'Space Grotesk', sans-serif !important; font-weight: 700; color: #f7fee7 !important; }
+.Layout.subject-los201 .vp-doc h2 { font-family: 'Space Grotesk', sans-serif !important; color: #a3e635 !important; border-top: 1px solid rgba(132, 204, 22, 0.24) !important; }
+.Layout.subject-los201 .vp-doc h3 { font-family: 'Space Grotesk', sans-serif !important; color: #22d3ee !important; }
+.Layout.subject-los201 .vp-doc blockquote { border-left: 3px solid #84cc16 !important; background: rgba(132, 204, 22, 0.08) !important; }
+.Layout.subject-los201 .vp-doc code { color: #bef264 !important; background-color: rgba(132, 204, 22, 0.12) !important; }
+.Layout.subject-los201 .vp-doc th { background-color: rgba(132, 204, 22, 0.12) !important; color: #d9f99d !important; }
+.Layout.subject-los201 .pager-link { border-color: rgba(132, 204, 22, 0.24) !important; background: rgba(19, 26, 17, 0.8) !important; }
+.Layout.subject-los201 .pager-link:hover { border-color: #84cc16 !important; }
+.Layout.subject-los201 .pager-link .title { color: #a3e635 !important; }

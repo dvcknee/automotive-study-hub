@@ -184,6 +184,11 @@ function scrollTo(id: string) {
           <a :href="withBase('/dic201/')">Kỳ 3 — DIC201 (Digital Circuits)</a>
           <a :href="withBase('/mce201/')">Kỳ 4 — MCE201 (Measurement &amp; Control)</a>
           <a :href="withBase('/aee301/')">Kỳ 5 — AEE301 (Automotive Electricity)</a>
+          <a :href="withBase('/ebs211/')">Kỳ 3 — EBS211 (Embedded Systems)</a>
+          <a :href="withBase('/ebs311/')">Kỳ 4 — EBS311 (Advanced Embedded)</a>
+          <a :href="withBase('/peb301/')">Kỳ 5 — PEB301 (Practice of Embedded)</a>
+          <a :href="withBase('/los201/')">Kỳ 5 — LOS201 (Linux &amp; Open Source)</a>
+          <a :href="withBase('/dgt302/')">Kỳ 5 — DGT302 (Digital Signal Processing)</a>
         </div>
 
         <div class="mntn-footer-col">

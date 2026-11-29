@@ -1,0 +1,78 @@
+/* ==========================================================================
+   Subject Theme: DGT302 — Spectral Magenta / Midnight DSP Dark
+   Palette: Midnight (#0B0915) + Spectral Pink (#EC4899) + FFT Cyan (#22D3EE)
+   ========================================================================== */
+
+.Layout.subject-dgt302,
+html[data-subject="dgt302"],
+html[data-subject="dgt302"].dark {
+  --vp-c-bg: #0b0915 !important;
+  --vp-c-bg-alt: #07060e !important;
+  --vp-c-bg-elv: #141026 !important;
+  --vp-c-bg-soft: #1b1633 !important;
+
+  --vp-c-brand-1: #ec4899 !important;
+  --vp-c-brand-2: #f472b6 !important;
+  --vp-c-brand-3: #db2777 !important;
+  --vp-c-brand-soft: rgba(236, 72, 153, 0.16) !important;
+
+  --vp-c-text-1: #fdf2f8 !important;
+  --vp-c-text-2: #cbd5e1 !important;
+  --vp-c-text-3: #f472b6 !important;
+
+  --vp-c-border: rgba(236, 72, 153, 0.22) !important;
+  --vp-c-divider: rgba(236, 72, 153, 0.14) !important;
+  --vp-nav-bg-color: rgba(11, 9, 21, 0.9) !important;
+  --vp-sidebar-bg-color: #080710 !important;
+  --vp-code-block-bg: #06050b !important;
+
+  background-color: #0b0915 !important;
+}
+
+.Layout.subject-dgt302 .VPNavBar {
+  background-color: rgba(11, 9, 21, 0.92) !important;
+  border-bottom: 1px solid rgba(236, 72, 153, 0.2) !important;
+}
+
+.Layout.subject-dgt302 .VPNavBarTitle .title {
+  font-family: 'Space Grotesk', sans-serif !important;
+  letter-spacing: 0.08em;
+  color: #ec4899 !important;
+}
+
+.Layout.subject-dgt302 .VPContent,
+.Layout.subject-dgt302 .VPDoc {
+  background-color: #0b0915 !important;
+  background-image:
+    radial-gradient(circle at 82% 8%, rgba(236, 72, 153, 0.09), transparent 40%),
+    radial-gradient(circle at 12% 85%, rgba(34, 211, 238, 0.07), transparent 36%);
+}
+
+.Layout.subject-dgt302 .VPSidebar {
+  background-color: #080710 !important;
+  border-right: 1px solid rgba(236, 72, 153, 0.16) !important;
+}
+
+.Layout.subject-dgt302 .VPSidebarItem.level-0 > .item > .text {
+  font-family: 'JetBrains Mono', monospace !important;
+  color: #ec4899 !important;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+}
+
+.Layout.subject-dgt302 .VPSidebarItem.is-active > .item > .link > .text {
+  color: #22d3ee !important;
+  font-weight: 700;
+}
+
+.Layout.subject-dgt302 .VPDocAsideOutline .outline-link.active { color: #ec4899 !important; }
+.Layout.subject-dgt302 .VPDocAsideOutline .outline-marker { background-color: #ec4899 !important; }
+.Layout.subject-dgt302 .vp-doc h1 { font-family: 'Space Grotesk', sans-serif !important; font-weight: 700; color: #fdf2f8 !important; }
+.Layout.subject-dgt302 .vp-doc h2 { font-family: 'Space Grotesk', sans-serif !important; color: #f472b6 !important; border-top: 1px solid rgba(236, 72, 153, 0.24) !important; }
+.Layout.subject-dgt302 .vp-doc h3 { font-family: 'Space Grotesk', sans-serif !important; color: #22d3ee !important; }
+.Layout.subject-dgt302 .vp-doc blockquote { border-left: 3px solid #ec4899 !important; background: rgba(236, 72, 153, 0.08) !important; }
+.Layout.subject-dgt302 .vp-doc code { color: #f9a8d4 !important; background-color: rgba(236, 72, 153, 0.12) !important; }
+.Layout.subject-dgt302 .vp-doc th { background-color: rgba(236, 72, 153, 0.12) !important; color: #fbcfe8 !important; }
+.Layout.subject-dgt302 .pager-link { border-color: rgba(236, 72, 153, 0.24) !important; background: rgba(20, 16, 38, 0.8) !important; }
+.Layout.subject-dgt302 .pager-link:hover { border-color: #ec4899 !important; }
+.Layout.subject-dgt302 .pager-link .title { color: #f472b6 !important; }

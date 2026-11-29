@@ -19,6 +19,16 @@ export default defineConfig({
       pageData.frontmatter.pageClass = 'subject-dic201'
     } else if (pageData.relativePath.startsWith('aee301/')) {
       pageData.frontmatter.pageClass = 'subject-aee301'
+    } else if (pageData.relativePath.startsWith('ebs211/')) {
+      pageData.frontmatter.pageClass = 'subject-ebs211'
+    } else if (pageData.relativePath.startsWith('ebs311/')) {
+      pageData.frontmatter.pageClass = 'subject-ebs311'
+    } else if (pageData.relativePath.startsWith('peb301/')) {
+      pageData.frontmatter.pageClass = 'subject-peb301'
+    } else if (pageData.relativePath.startsWith('los201/')) {
+      pageData.frontmatter.pageClass = 'subject-los201'
+    } else if (pageData.relativePath.startsWith('dgt302/')) {
+      pageData.frontmatter.pageClass = 'subject-dgt302'
     } else if (pageData.relativePath.startsWith('asi101/')) {
       pageData.frontmatter.pageClass = 'subject-asi101'
     }
@@ -57,8 +67,13 @@ export default defineConfig({
           { text: 'Kỳ 1 — ASI101 (Automotive Systems)', link: '/asi101/' },
           { text: 'Kỳ 1 — EEI101 (Electrical & Electronics)', link: '/eei101/' },
           { text: 'Kỳ 3 — DIC201 (Digital Circuits)', link: '/dic201/' },
+          { text: 'Kỳ 3 — EBS211 (Embedded Systems)', link: '/ebs211/' },
           { text: 'Kỳ 4 — MCE201 (Measurement & Control)', link: '/mce201/' },
-          { text: 'Kỳ 5 — AEE301 (Automotive Electricity)', link: '/aee301/' }
+          { text: 'Kỳ 4 — EBS311 (Advanced Embedded)', link: '/ebs311/' },
+          { text: 'Kỳ 5 — AEE301 (Automotive Electricity)', link: '/aee301/' },
+          { text: 'Kỳ 5 — PEB301 (Practice of Embedded)', link: '/peb301/' },
+          { text: 'Kỳ 5 — LOS201 (Linux & Open Source)', link: '/los201/' },
+          { text: 'Kỳ 5 — DGT302 (Digital Signal Processing)', link: '/dgt302/' }
         ]
       },
       { text: 'Phụ lục Công thức', link: '/asi101/phu-luc-a' }
@@ -280,6 +295,158 @@ export default defineConfig({
           items: [
             { text: 'Ch. 14 — Chassis Electrical (ABS/ESP)', link: '/aee301/chuong-14' },
             { text: 'Ch. 15 — Comfort & Safety (SRS/ADAS)', link: '/aee301/chuong-15' }
+          ]
+        }
+      ],
+      '/ebs211/': [
+        { text: 'EBS211 — Mở đầu', items: [{ text: 'Tổng quan môn EBS211', link: '/ebs211/' }] },
+        {
+          text: '01 · Cortex-M4, Memory & Clock',
+          collapsed: false,
+          items: [
+            { text: 'Ch. 1 — Embedded Systems & S32K144', link: '/ebs211/chuong-01' },
+            { text: 'Ch. 2 — ARM Cortex-M4 Architecture', link: '/ebs211/chuong-02' },
+            { text: 'Ch. 3 — S32K144 Memory Organization', link: '/ebs211/chuong-03' },
+            { text: 'Ch. 4 — S32K144 Clock System', link: '/ebs211/chuong-04' }
+          ]
+        },
+        {
+          text: '02 · Peripherals, NVIC & Debug',
+          collapsed: false,
+          items: [
+            { text: 'Ch. 5 — GPIO & Basic I/O', link: '/ebs211/chuong-05' },
+            { text: 'Ch. 6 — Timer & PWM', link: '/ebs211/chuong-06' },
+            { text: 'Ch. 7 — Interrupt Handling & NVIC', link: '/ebs211/chuong-07' },
+            { text: 'Ch. 8 — Pin Config & Multiplexing', link: '/ebs211/chuong-08' },
+            { text: 'Ch. 9 — Debugging & Optimization', link: '/ebs211/chuong-09' }
+          ]
+        }
+      ],
+      '/ebs311/': [
+        { text: 'EBS311 — Mở đầu', items: [{ text: 'Tổng quan môn EBS311', link: '/ebs311/' }] },
+        {
+          text: '01 · Core, CMSIS & Exceptions',
+          collapsed: false,
+          items: [
+            { text: 'Ch. 1 — Embedded Systems & SW', link: '/ebs311/chuong-01' },
+            { text: 'Ch. 2 — ARM Cortex-M CPU', link: '/ebs311/chuong-02' },
+            { text: 'Ch. 3 — CMSIS Standard', link: '/ebs311/chuong-03' },
+            { text: 'Ch. 4 — Advanced GPIO & I/O', link: '/ebs311/chuong-04' },
+            { text: 'Ch. 5 — Exceptions & Interrupts', link: '/ebs311/chuong-05' }
+          ]
+        },
+        {
+          text: '02 · ADC, RTC & Serial Buses',
+          collapsed: false,
+          items: [
+            { text: 'Ch. 6 — ADC Peripheral', link: '/ebs311/chuong-06' },
+            { text: 'Ch. 7 — Timer & RTC Modules', link: '/ebs311/chuong-07' },
+            { text: 'Ch. 8 — I2C / LPI2C Peripheral', link: '/ebs311/chuong-08' },
+            { text: 'Ch. 9 — UART / RS-232 & LPUART', link: '/ebs311/chuong-09' },
+            { text: 'Ch. 10 — SPI / LPSPI Peripheral', link: '/ebs311/chuong-10' }
+          ]
+        },
+        {
+          text: '03 · Automotive CAN & FreeRTOS',
+          collapsed: false,
+          items: [
+            { text: 'Ch. 11 — CAN / FlexCAN (CAN FD)', link: '/ebs311/chuong-11' },
+            { text: 'Ch. 12 — RTOS & Task Scheduling', link: '/ebs311/chuong-12' }
+          ]
+        }
+      ],
+      '/peb301/': [
+        { text: 'PEB301 — Mở đầu', items: [{ text: 'Tổng quan môn PEB301', link: '/peb301/' }] },
+        {
+          text: '01 · MaaZEDU Register Labs',
+          collapsed: false,
+          items: [
+            { text: 'Mod. 1 — S32K144 EVB & GPIO', link: '/peb301/chuong-01' },
+            { text: 'Mod. 2 — Interrupt Priority & NVIC', link: '/peb301/chuong-02' },
+            { text: 'Mod. 3 — ADC0 Config & Conversion', link: '/peb301/chuong-03' },
+            { text: 'Mod. 4 — LPIT0 Delay & LED Toggle', link: '/peb301/chuong-04' }
+          ]
+        },
+        {
+          text: '02 · Serial Comms & Assignments',
+          collapsed: false,
+          items: [
+            { text: 'Mod. 5 — LPI2C0 Master & Slave', link: '/peb301/chuong-05' },
+            { text: 'Mod. 6 — LPUART1 & CLI Operator', link: '/peb301/chuong-06' },
+            { text: 'Mod. 7 — 4 Mini-Project Assignments', link: '/peb301/chuong-07' }
+          ]
+        }
+      ],
+      '/los201/': [
+        { text: 'LOS201 — Mở đầu', items: [{ text: 'Tổng quan môn LOS201', link: '/los201/' }] },
+        {
+          text: '01 · Architecture, Kernel & Boot',
+          collapsed: false,
+          items: [
+            { text: 'Ch. 1 — Intro to Embedded Linux', link: '/los201/chuong-01' },
+            { text: 'Ch. 2 — The Big Picture', link: '/los201/chuong-02' },
+            { text: 'Ch. 3 — Processor Basics', link: '/los201/chuong-03' },
+            { text: 'Ch. 4 — Linux Kernel', link: '/los201/chuong-04' },
+            { text: 'Ch. 5 — Kernel Initialization', link: '/los201/chuong-05' },
+            { text: 'Ch. 6 — User Space Init', link: '/los201/chuong-06' },
+            { text: 'Ch. 7 — Bootloaders (U-Boot)', link: '/los201/chuong-07' },
+            { text: 'Ch. 8 — Device Driver Basics', link: '/los201/chuong-08' }
+          ]
+        },
+        {
+          text: '02 · Storage, BusyBox & Yocto',
+          collapsed: false,
+          items: [
+            { text: 'Ch. 9 — File Systems (VFS/UBIFS)', link: '/los201/chuong-09' },
+            { text: 'Ch. 10 — MTD Subsystem', link: '/los201/chuong-10' },
+            { text: 'Ch. 11 — BusyBox & Runit', link: '/los201/chuong-11' },
+            { text: 'Ch. 12 — Embedded Dev Env', link: '/los201/chuong-12' },
+            { text: 'Ch. 13 — Open Source Build Systems', link: '/los201/chuong-13' },
+            { text: 'Ch. 14 — Yocto Project', link: '/los201/chuong-14' }
+          ]
+        },
+        {
+          text: '03 · Runtime, Debug & Real-Time',
+          collapsed: false,
+          items: [
+            { text: 'Ch. 15 — Processes, Threads & IPC', link: '/los201/chuong-15' },
+            { text: 'Ch. 16 — Managing Memory', link: '/los201/chuong-16' },
+            { text: 'Ch. 17 — Development Tools', link: '/los201/chuong-17' },
+            { text: 'Ch. 18 — Kernel Debugging (KGDB)', link: '/los201/chuong-18' },
+            { text: 'Ch. 19 — Linux & Real-Time (PREEMPT_RT)', link: '/los201/chuong-19' }
+          ]
+        }
+      ],
+      '/dgt302/': [
+        { text: 'DGT302 — Mở đầu', items: [{ text: 'Tổng quan môn DGT302', link: '/dgt302/' }] },
+        {
+          text: '01 · Signals, LTI & z-Transform',
+          collapsed: false,
+          items: [
+            { text: 'Ch. 1 — Intro, Nyquist & Aliasing', link: '/dgt302/chuong-01' },
+            { text: 'Ch. 2 — Discrete-Time Signals & LTI', link: '/dgt302/chuong-02' },
+            { text: 'Ch. 3 — The z-Transform & ROC', link: '/dgt302/chuong-03' },
+            { text: 'Ch. 4 — Frequency Analysis (DTFT)', link: '/dgt302/chuong-04' }
+          ]
+        },
+        {
+          text: '02 · Frequency, Sampling, DFT & FFT',
+          collapsed: false,
+          items: [
+            { text: 'Ch. 5 — Freq. Analysis of LTI Systems', link: '/dgt302/chuong-05' },
+            { text: 'Ch. 6 — Sampling & Reconstruction', link: '/dgt302/chuong-06' },
+            { text: 'Ch. 7 — Discrete Fourier Transform (DFT)', link: '/dgt302/chuong-07' },
+            { text: 'Ch. 8 — Fast Fourier Transform (FFT)', link: '/dgt302/chuong-08' }
+          ]
+        },
+        {
+          text: '03 · Filters, Multirate & Optimum',
+          collapsed: false,
+          items: [
+            { text: 'Ch. 9 — System Implementation', link: '/dgt302/chuong-09' },
+            { text: 'Ch. 10 — Design of Digital Filters', link: '/dgt302/chuong-10' },
+            { text: 'Ch. 11 — Multirate DSP', link: '/dgt302/chuong-11' },
+            { text: 'Ch. 13 — Linear Prediction & Wiener', link: '/dgt302/chuong-13' }
           ]
         }
       ]
