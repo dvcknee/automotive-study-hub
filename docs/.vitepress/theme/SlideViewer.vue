@@ -8,12 +8,25 @@ const props = defineProps<{
 
 const expanded = ref(true)
 
+const safeExternalUrl = computed(() => {
+  try {
+    const parsed = new URL(props.url)
+    if (parsed.protocol === 'https:' && parsed.hostname === 'docs.google.com') {
+      return parsed.toString()
+    }
+  } catch {
+    // Reject malformed or non-HTTPS URLs
+  }
+  return ''
+})
+
 const embedUrl = computed(() => {
-  const m = props.url.match(/\/presentation\/d\/([a-zA-Z0-9_-]+)/)
+  if (!safeExternalUrl.value) return ''
+  const m = safeExternalUrl.value.match(/\/presentation\/d\/([a-zA-Z0-9_-]+)/)
   if (m) {
     return `https://docs.google.com/presentation/d/${m[1]}/preview`
   }
-  return props.url
+  return ''
 })
 </script>
 
@@ -28,19 +41,26 @@ const embedUrl = computed(() => {
         <button type="button" class="slide-btn" @click="expanded = !expanded">
           {{ expanded ? 'Thu gọn Slide' : 'Mở khung Slide' }}
         </button>
-        <a :href="url" target="_blank" rel="noreferrer" class="slide-btn primary">
+        <a
+          v-if="safeExternalUrl"
+          :href="safeExternalUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="slide-btn primary"
+        >
           Mở toàn màn hình ↗
         </a>
       </div>
     </div>
 
-    <div v-if="expanded" class="slide-frame-wrap">
+    <div v-if="expanded && embedUrl" class="slide-frame-wrap">
       <iframe
         :src="embedUrl"
+        title="Google Slides Viewer"
         frameborder="0"
         allowfullscreen="true"
-        mozallowfullscreen="true"
-        webkitallowfullscreen="true"
+        sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"
+        referrerpolicy="no-referrer"
         loading="lazy"
       ></iframe>
     </div>

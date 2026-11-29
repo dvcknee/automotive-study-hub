@@ -36,6 +36,15 @@ export default defineConfig({
     }
   },
   head: [
+    ['meta', { name: 'referrer', content: 'strict-origin-when-cross-origin' }],
+    [
+      'meta',
+      {
+        'http-equiv': 'Content-Security-Policy',
+        content:
+          "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self'; frame-src https://docs.google.com; object-src 'none'; base-uri 'self'; form-action 'none';"
+      }
+    ],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
     [

@@ -204,7 +204,7 @@ function scrollTo(id: string) {
           <h3>Lối tắt</h3>
           <a :href="withBase('/asi101/chuong-01')">Chương 1 — Tổng quan ngành</a>
           <a :href="withBase('/asi101/chuong-18')">Chương 18 — Tiêu chuẩn AUTOSAR</a>
-          <a href="https://github.com/dvcknee/automotive-study-hub" target="_blank" rel="noreferrer">
+          <a href="https://github.com/dvcknee/automotive-study-hub" target="_blank" rel="noopener noreferrer">
             GitHub Repository ↗
           </a>
         </div>
