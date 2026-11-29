@@ -14,11 +14,11 @@ const activeLab = ref<'vehicle' | 'chip'>('vehicle')
           <span class="lab-line"></span>
           <span>SEE THE BIG PICTURE · INTERACTIVE ENGINEERING LAB</span>
         </div>
-        <h1 class="lab-title">Mô phỏng Trực quan Ô tô &amp; Vi điều khiển</h1>
+        <h1 class="lab-title">3D CAD Ô tô &amp; Luồng Thanh ghi Vi điều khiển</h1>
         <p class="lab-sub">
-          Tách lớp từng hệ thống trên chiếc ô tô thực tế và quan sát dòng xung, thanh ghi chạy trực tiếp
-          bên trong vi điều khiển <strong>NXP S32K144 (ARM Cortex-M4F)</strong> — bấm vào từng khối để
-          mở thẳng chương học tương ứng.
+          Xoay 360° và phóng to trực tiếp <strong>3 mô hình CAD 3D cơ khí thật</strong> (Khung gầm &amp; Treo,
+          Động cơ 2 xi-lanh chạy piston, Hộp số bánh răng) bằng <code>@google/model-viewer</code>, kèm mô phỏng
+          luồng thanh ghi trên <strong>NXP S32K144</strong>.
         </p>
 
         <div class="lab-switcher" role="tablist">
@@ -30,8 +30,8 @@ const activeLab = ref<'vehicle' | 'chip'>('vehicle')
           >
             <span class="lab-sw-num">01</span>
             <span>
-              <strong>Vehicle X-Ray / Exploded Explorer</strong>
-              <small>ASI101 · AEE301 · MSA201 · DGT302</small>
+              <strong>3D CAD Automotive Viewer (.glb)</strong>
+              <small>Vehicle Chassis · Animated Engine · Gearbox</small>
             </span>
           </button>
 
