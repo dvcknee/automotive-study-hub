@@ -7,7 +7,6 @@ import DicLanding from './DicLanding.vue'
 import AeeLanding from './AeeLanding.vue'
 import SubjectLanding from './SubjectLanding.vue'
 import SlideViewer from './SlideViewer.vue'
-import InteractiveLab from './InteractiveLab.vue'
 import './custom.css'
 import './subject-eei101.css'
 import './subject-mce201.css'
@@ -31,6 +30,5 @@ export default {
     app.component('AeeLanding', AeeLanding)
     app.component('SubjectLanding', SubjectLanding)
     app.component('SlideViewer', SlideViewer)
-    app.component('InteractiveLab', InteractiveLab)
   }
 }

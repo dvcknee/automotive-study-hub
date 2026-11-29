@@ -10,13 +10,6 @@ export default defineConfig({
   markdown: {
     math: true
   },
-  vue: {
-    template: {
-      compilerOptions: {
-        isCustomElement: (tag) => tag === 'model-viewer'
-      }
-    }
-  },
   transformPageData(pageData) {
     if (pageData.relativePath.startsWith('eei101/')) {
       pageData.frontmatter.pageClass = 'subject-eei101'
@@ -49,7 +42,7 @@ export default defineConfig({
       {
         'http-equiv': 'Content-Security-Policy',
         content:
-          "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src https://docs.google.com; object-src 'none'; base-uri 'self'; form-action 'none';"
+          "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self'; frame-src https://docs.google.com; object-src 'none'; base-uri 'self'; form-action 'none';"
       }
     ],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
@@ -95,7 +88,6 @@ export default defineConfig({
           { text: 'Kỳ 5 — DGT302 (Digital Signal Processing)', link: '/dgt302/' }
         ]
       },
-      { text: 'Interactive Lab', link: '/lab/' },
       { text: 'Phụ lục Công thức', link: '/asi101/phu-luc-a' }
     ],
     sidebar: {
