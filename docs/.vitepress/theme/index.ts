@@ -4,11 +4,13 @@ import HomeLanding from './HomeLanding.vue'
 import EeiLanding from './EeiLanding.vue'
 import MceLanding from './MceLanding.vue'
 import DicLanding from './DicLanding.vue'
+import AeeLanding from './AeeLanding.vue'
 import SlideViewer from './SlideViewer.vue'
 import './custom.css'
 import './subject-eei101.css'
 import './subject-mce201.css'
 import './subject-dic201.css'
+import './subject-aee301.css'
 
 export default {
   extends: DefaultTheme,
@@ -18,6 +20,7 @@ export default {
     app.component('EeiLanding', EeiLanding)
     app.component('MceLanding', MceLanding)
     app.component('DicLanding', DicLanding)
+    app.component('AeeLanding', AeeLanding)
     app.component('SlideViewer', SlideViewer)
   }
 }

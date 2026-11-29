@@ -183,6 +183,7 @@ function scrollTo(id: string) {
           <a :href="withBase('/eei101/')">Kỳ 1 — EEI101 (Electrical &amp; Electronics)</a>
           <a :href="withBase('/dic201/')">Kỳ 3 — DIC201 (Digital Circuits)</a>
           <a :href="withBase('/mce201/')">Kỳ 4 — MCE201 (Measurement &amp; Control)</a>
+          <a :href="withBase('/aee301/')">Kỳ 5 — AEE301 (Automotive Electricity)</a>
         </div>
 
         <div class="mntn-footer-col">

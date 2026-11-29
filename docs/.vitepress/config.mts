@@ -7,6 +7,9 @@ export default defineConfig({
   description: 'Cổng tài liệu tổng hợp & ôn tập các môn chuyên ngành Công nghệ Ô tô số (FPTU)',
   cleanUrls: true,
   appearance: 'force-dark',
+  markdown: {
+    math: true
+  },
   transformPageData(pageData) {
     if (pageData.relativePath.startsWith('eei101/')) {
       pageData.frontmatter.pageClass = 'subject-eei101'
@@ -14,6 +17,8 @@ export default defineConfig({
       pageData.frontmatter.pageClass = 'subject-mce201'
     } else if (pageData.relativePath.startsWith('dic201/')) {
       pageData.frontmatter.pageClass = 'subject-dic201'
+    } else if (pageData.relativePath.startsWith('aee301/')) {
+      pageData.frontmatter.pageClass = 'subject-aee301'
     } else if (pageData.relativePath.startsWith('asi101/')) {
       pageData.frontmatter.pageClass = 'subject-asi101'
     }
@@ -52,7 +57,8 @@ export default defineConfig({
           { text: 'Kỳ 1 — ASI101 (Automotive Systems)', link: '/asi101/' },
           { text: 'Kỳ 1 — EEI101 (Electrical & Electronics)', link: '/eei101/' },
           { text: 'Kỳ 3 — DIC201 (Digital Circuits)', link: '/dic201/' },
-          { text: 'Kỳ 4 — MCE201 (Measurement & Control)', link: '/mce201/' }
+          { text: 'Kỳ 4 — MCE201 (Measurement & Control)', link: '/mce201/' },
+          { text: 'Kỳ 5 — AEE301 (Automotive Electricity)', link: '/aee301/' }
         ]
       },
       { text: 'Phụ lục Công thức', link: '/asi101/phu-luc-a' }
@@ -227,6 +233,53 @@ export default defineConfig({
             { text: 'Ch. 13 — Truyền Dữ liệu (Data Trans.)', link: '/dic201/chuong-13' },
             { text: 'Ch. 14 — Hệ thống Máy tính & MCU/SoC', link: '/dic201/chuong-14' },
             { text: 'Ch. 15 — Công nghệ IC (CMOS / TTL)', link: '/dic201/chuong-15' }
+          ]
+        }
+      ],
+      '/aee301/': [
+        {
+          text: 'AEE301 — Mở đầu',
+          items: [
+            { text: 'Tổng quan môn AEE301', link: '/aee301/' }
+          ]
+        },
+        {
+          text: '01 · Nền tảng, Mạng CAN & Nguồn',
+          collapsed: false,
+          items: [
+            { text: 'Ch. 1 — Electrical & Electronic Principles', link: '/aee301/chuong-01' },
+            { text: 'Ch. 2 — Tools & Equipment (DSO/J2534)', link: '/aee301/chuong-02' },
+            { text: 'Ch. 3 — Electrical Systems & CAN Bus', link: '/aee301/chuong-03' },
+            { text: 'Ch. 4 — Batteries & BMS', link: '/aee301/chuong-04' },
+            { text: 'Ch. 5 — Charging Systems', link: '/aee301/chuong-05' }
+          ]
+        },
+        {
+          text: '02 · Hệ thống Động cơ & EMS',
+          collapsed: false,
+          items: [
+            { text: 'Ch. 6 — Starting Systems', link: '/aee301/chuong-06' },
+            { text: 'Ch. 7 — Ignition Systems', link: '/aee301/chuong-07' },
+            { text: 'Ch. 8 — Fuel Control', link: '/aee301/chuong-08' },
+            { text: 'Ch. 9 — Engine Management', link: '/aee301/chuong-09' }
+          ]
+        },
+        {
+          text: '03 · Chiếu sáng, Phụ trợ & HVAC',
+          collapsed: false,
+          items: [
+            { text: 'Ch. 10 — Lighting Systems', link: '/aee301/chuong-10' },
+            { text: 'Ch. 11 — Auxiliary Systems', link: '/aee301/chuong-11' },
+            { text: 'Ch. 12 — Instrumentation & GPS/HUD', link: '/aee301/chuong-12' },
+            { text: 'Ch. 13 — HVAC & EV Heat Pump', link: '/aee301/chuong-13' }
+          ]
+        },
+        {
+          text: '04 · Điện Gầm & An toàn SRS/ADAS',
+          collapsed: false,
+          items: [
+            { text: 'Ch. 14 — Chassis Electrical (ABS/ESP)', link: '/aee301/chuong-14' },
+            { text: 'Ch. 15 — Comfort & Safety (SRS/ADAS)', link: '/aee301/chuong-15' }
           ]
         }
       ]

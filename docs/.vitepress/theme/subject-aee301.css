@@ -1,0 +1,121 @@
+/* ==========================================================================
+   Subject Theme: AEE301 — Automotive High-Voltage Amber / Carbon Dark
+   Palette: Carbon Slate (#0D1117) + High-Voltage Amber (#F59E0B) + Signal Emerald (#10B981)
+   Typography: Space Grotesk + Plus Jakarta Sans + JetBrains Mono
+   Scoped via BOTH `.Layout.subject-aee301` AND `html[data-subject="aee301"]`
+   ========================================================================== */
+
+.Layout.subject-aee301,
+html[data-subject="aee301"],
+html[data-subject="aee301"].dark {
+  --vp-c-bg: #0d1117 !important;
+  --vp-c-bg-alt: #090d12 !important;
+  --vp-c-bg-elv: #161b22 !important;
+  --vp-c-bg-soft: #1b222c !important;
+
+  --vp-c-brand-1: #f59e0b !important;
+  --vp-c-brand-2: #fbbf24 !important;
+  --vp-c-brand-3: #d97706 !important;
+  --vp-c-brand-soft: rgba(245, 158, 11, 0.16) !important;
+
+  --vp-c-text-1: #f8fafc !important;
+  --vp-c-text-2: #cbd5e1 !important;
+  --vp-c-text-3: #f59e0b !important;
+
+  --vp-c-border: rgba(245, 158, 11, 0.22) !important;
+  --vp-c-divider: rgba(245, 158, 11, 0.14) !important;
+  --vp-nav-bg-color: rgba(13, 17, 23, 0.9) !important;
+  --vp-sidebar-bg-color: #0a0e14 !important;
+  --vp-code-block-bg: #080b10 !important;
+
+  background-color: #0d1117 !important;
+}
+
+.Layout.subject-aee301 .VPNavBar {
+  background-color: rgba(13, 17, 23, 0.92) !important;
+  border-bottom: 1px solid rgba(245, 158, 11, 0.2) !important;
+}
+
+.Layout.subject-aee301 .VPNavBarTitle .title {
+  font-family: 'Space Grotesk', sans-serif !important;
+  letter-spacing: 0.08em;
+  color: #f59e0b !important;
+}
+
+.Layout.subject-aee301 .VPContent,
+.Layout.subject-aee301 .VPDoc {
+  background-color: #0d1117 !important;
+  background-image:
+    radial-gradient(circle at 82% 8%, rgba(245, 158, 11, 0.08), transparent 40%),
+    radial-gradient(circle at 12% 85%, rgba(16, 185, 129, 0.06), transparent 36%);
+}
+
+.Layout.subject-aee301 .VPSidebar {
+  background-color: #0a0e14 !important;
+  border-right: 1px solid rgba(245, 158, 11, 0.16) !important;
+}
+
+.Layout.subject-aee301 .VPSidebarItem.level-0 > .item > .text {
+  font-family: 'JetBrains Mono', monospace !important;
+  color: #f59e0b !important;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+}
+
+.Layout.subject-aee301 .VPSidebarItem.is-active > .item > .link > .text {
+  color: #10b981 !important;
+  font-weight: 700;
+}
+
+.Layout.subject-aee301 .VPDocAsideOutline .outline-link.active {
+  color: #f59e0b !important;
+}
+
+.Layout.subject-aee301 .VPDocAsideOutline .outline-marker {
+  background-color: #f59e0b !important;
+}
+
+.Layout.subject-aee301 .vp-doc h1 {
+  font-family: 'Space Grotesk', sans-serif !important;
+  font-weight: 700;
+  color: #f8fafc !important;
+}
+
+.Layout.subject-aee301 .vp-doc h2 {
+  font-family: 'Space Grotesk', sans-serif !important;
+  color: #f59e0b !important;
+  border-top: 1px solid rgba(245, 158, 11, 0.24) !important;
+}
+
+.Layout.subject-aee301 .vp-doc h3 {
+  font-family: 'Space Grotesk', sans-serif !important;
+  color: #34d399 !important;
+}
+
+.Layout.subject-aee301 .vp-doc blockquote {
+  border-left: 3px solid #f59e0b !important;
+  background: rgba(245, 158, 11, 0.08) !important;
+}
+
+.Layout.subject-aee301 .vp-doc code {
+  color: #fbbf24 !important;
+  background-color: rgba(245, 158, 11, 0.12) !important;
+}
+
+.Layout.subject-aee301 .vp-doc th {
+  background-color: rgba(245, 158, 11, 0.12) !important;
+  color: #fde68a !important;
+}
+
+.Layout.subject-aee301 .pager-link {
+  border-color: rgba(245, 158, 11, 0.24) !important;
+  background: rgba(22, 27, 34, 0.8) !important;
+}
+
+.Layout.subject-aee301 .pager-link:hover {
+  border-color: #f59e0b !important;
+}
+
+.Layout.subject-aee301 .pager-link .title {
+  color: #fbbf24 !important;
+}
