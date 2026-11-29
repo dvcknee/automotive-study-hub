@@ -8,21 +8,36 @@ Personal study notes and exam-prep hub for **Digital Automotive Technology** cou
 
 ---
 
-## Subjects Included (11 Courses)
+## Core Automotive Subjects (11 Courses)
 
-| Semester | Code | Subject | Contents |
-| :---: | :---: | :--- | :--- |
-| Sem 1 | **ASI101** | Introduction to Automotive System | 18 chapters + formula appendix |
-| Sem 1 | **EEI101** | Electrical & Electronics Engineering | 14 chapters |
-| Sem 3 | **DIC201** | Digital Circuits | 14 chapters (notes + slide viewer) |
-| Sem 3 | **EBS211** | Embedded Systems (NXP S32K144 / Cortex-M4F) | 9 chapters, 45 practice MCQs |
-| Sem 4 | **MCE201** | Measurement & Control Engineering | 12 chapters |
-| Sem 4 | **EBS311** | Advanced Embedded Systems (FlexCAN & FreeRTOS) | 12 chapters, 60 practice MCQs |
-| Sem 4 | **MSA201** | Modeling & Simulation for Automotive Systems | 13 chapters, 65 practice MCQs |
-| Sem 5 | **AEE301** | Automotive Electricity & Electronics | 15 chapters, 75 practice MCQs |
-| Sem 5 | **PEB301** | Practice of Embedded System (MaaZEDU S32K144) | 7 lab modules, 35 practice MCQs |
-| Sem 5 | **LOS201** | Linux & Open Source Platform (Yocto / PREEMPT_RT) | 19 chapters, 95 practice MCQs |
-| Sem 5 | **DGT302** | Digital Signal Processing (Proakis & Manolakis) | 12 chapters, 60 practice MCQs |
+> **Scope note:** This hub intentionally curates only core **Digital Automotive & Embedded Engineering** courses from the curriculum (general education and foundational software engineering courses are omitted, which is why semester numbers are non-consecutive).
+
+### 1. Vehicle Systems & Dynamics
+| Code | Subject | Term | Contents |
+| :---: | :--- | :---: | :--- |
+| **ASI101** | Introduction to Automotive System | Sem 1 | 18 chapters + formula appendix |
+| **MSA201** | Modeling & Simulation for Automotive Systems | Sem 4 | 13 chapters, 65 practice MCQs |
+
+### 2. Electrical, Circuits & Control
+| Code | Subject | Term | Contents |
+| :---: | :--- | :---: | :--- |
+| **EEI101** | Electrical & Electronics Engineering | Sem 1 | 14 chapters |
+| **DIC201** | Digital Circuits | Sem 3 | 14 chapters (notes + slide viewer) |
+| **MCE201** | Measurement & Control Engineering | Sem 4 | 12 chapters |
+| **AEE301** | Automotive Electricity & Electronics | Sem 5 | 15 chapters, 75 practice MCQs |
+
+### 3. Embedded Systems & RTOS (NXP S32K144 / ARM Cortex-M4F)
+| Code | Subject | Term | Contents |
+| :---: | :--- | :---: | :--- |
+| **EBS211** | Embedded Systems | Sem 3 | 9 chapters, 45 practice MCQs |
+| **EBS311** | Advanced Embedded Systems (FlexCAN & FreeRTOS) | Sem 4 | 12 chapters, 60 practice MCQs |
+| **PEB301** | Practice of Embedded System (MaaZEDU S32K144) | Sem 5 | 7 lab modules, 35 practice MCQs |
+
+### 4. Embedded Linux & Signal Processing
+| Code | Subject | Term | Contents |
+| :---: | :--- | :---: | :--- |
+| **LOS201** | Linux & Open Source Platform (Yocto / PREEMPT_RT) | Sem 5 | 19 chapters, 95 practice MCQs |
+| **DGT302** | Digital Signal Processing (Proakis & Manolakis) | Sem 5 | 12 chapters, 60 practice MCQs |
 
 ---
 
