@@ -29,6 +29,8 @@ export default defineConfig({
       pageData.frontmatter.pageClass = 'subject-los201'
     } else if (pageData.relativePath.startsWith('dgt302/')) {
       pageData.frontmatter.pageClass = 'subject-dgt302'
+    } else if (pageData.relativePath.startsWith('msa201/')) {
+      pageData.frontmatter.pageClass = 'subject-msa201'
     } else if (pageData.relativePath.startsWith('asi101/')) {
       pageData.frontmatter.pageClass = 'subject-asi101'
     }
@@ -70,6 +72,7 @@ export default defineConfig({
           { text: 'Kỳ 3 — EBS211 (Embedded Systems)', link: '/ebs211/' },
           { text: 'Kỳ 4 — MCE201 (Measurement & Control)', link: '/mce201/' },
           { text: 'Kỳ 4 — EBS311 (Advanced Embedded)', link: '/ebs311/' },
+          { text: 'Kỳ 4 — MSA201 (Modeling & Simulation)', link: '/msa201/' },
           { text: 'Kỳ 5 — AEE301 (Automotive Electricity)', link: '/aee301/' },
           { text: 'Kỳ 5 — PEB301 (Practice of Embedded)', link: '/peb301/' },
           { text: 'Kỳ 5 — LOS201 (Linux & Open Source)', link: '/los201/' },
@@ -447,6 +450,40 @@ export default defineConfig({
             { text: 'Ch. 10 — Design of Digital Filters', link: '/dgt302/chuong-10' },
             { text: 'Ch. 11 — Multirate DSP', link: '/dgt302/chuong-11' },
             { text: 'Ch. 13 — Linear Prediction & Wiener', link: '/dgt302/chuong-13' }
+          ]
+        }
+      ],
+      '/msa201/': [
+        { text: 'MSA201 — Mở đầu', items: [{ text: 'Tổng quan môn MSA201', link: '/msa201/' }] },
+        {
+          text: '01 · Fundamentals & MBS Dynamics',
+          collapsed: false,
+          items: [
+            { text: 'Ch. 1 — Intro to Vehicle Modeling', link: '/msa201/chuong-01' },
+            { text: 'Ch. 2 — Mathematics & Kinematics', link: '/msa201/chuong-02' },
+            { text: 'Ch. 3 — Kinematics of MBS', link: '/msa201/chuong-03' },
+            { text: 'Ch. 4 — Equations of Motion (MBS)', link: '/msa201/chuong-04' }
+          ]
+        },
+        {
+          text: '02 · Subsystems, Tire & Forces',
+          collapsed: false,
+          items: [
+            { text: 'Ch. 5 — Vehicle Body Kinematics/Dynamics', link: '/msa201/chuong-05' },
+            { text: 'Ch. 6 — Wheel Suspensions Modeling', link: '/msa201/chuong-06' },
+            { text: 'Ch. 7 — Road-Tire-Contact (Pacejka)', link: '/msa201/chuong-07' },
+            { text: 'Ch. 8 — Drivetrain Modeling (ICE/CV)', link: '/msa201/chuong-08' },
+            { text: 'Ch. 9 — Force Components', link: '/msa201/chuong-09' }
+          ]
+        },
+        {
+          text: '03 · Complete Vehicle Models',
+          collapsed: false,
+          items: [
+            { text: 'Ch. 10 — Single Track Models', link: '/msa201/chuong-10' },
+            { text: 'Ch. 11 — Twin Track Models (14 DoF)', link: '/msa201/chuong-11' },
+            { text: 'Ch. 12 — 3D Complete Vehicle Models', link: '/msa201/chuong-12' },
+            { text: 'Ch. 13 — Complex Complete Vehicle', link: '/msa201/chuong-13' }
           ]
         }
       ]

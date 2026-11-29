@@ -17,6 +17,7 @@ import './subject-ebs311.css'
 import './subject-peb301.css'
 import './subject-los201.css'
 import './subject-dgt302.css'
+import './subject-msa201.css'
 
 export default {
   extends: DefaultTheme,

@@ -27,6 +27,8 @@ function syncSubjectTheme(path: string) {
     root.dataset.subject = 'los201'
   } else if (path.includes('/dgt302')) {
     root.dataset.subject = 'dgt302'
+  } else if (path.includes('/msa201')) {
+    root.dataset.subject = 'msa201'
   } else if (path.includes('/asi101')) {
     root.dataset.subject = 'asi101'
   } else {

@@ -32,7 +32,7 @@ const props = defineProps<{
   diagramTag: string
   diagramFootLeft: string
   diagramFootRight: string
-  diagramType: 'ebs211' | 'ebs311' | 'peb301' | 'los201' | 'dgt302'
+  diagramType: 'ebs211' | 'ebs311' | 'peb301' | 'los201' | 'dgt302' | 'msa201'
   blocks: ModuleBlock[]
 }>()
 </script>
@@ -146,6 +146,28 @@ const props = defineProps<{
           <text x="210" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#BEF264">LINUX KERNEL · Device Tree (.dtb) · Yocto BitBake</text>
           <rect x="28" y="130" width="364" height="24" rx="6" stroke="rgba(148,163,184,0.45)" fill="rgba(255,255,255,0.03)" />
           <text x="210" y="146" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" fill="#CBD5E1">U-BOOT · TFTP / NFS · ARM / RISC-V HARDWARE</text>
+        </svg>
+
+        <!-- MSA201: 3D Vehicle Body Cardan Axes & 4-Wheel MBS -->
+        <svg v-else-if="props.diagramType === 'msa201'" viewBox="0 0 420 165" class="sub-svg" fill="none">
+          <!-- 4 Wheels -->
+          <rect x="76" y="26" width="52" height="18" rx="4" stroke="#FACC15" stroke-width="1.8" fill="rgba(250,204,21,0.12)" />
+          <rect x="292" y="26" width="52" height="18" rx="4" stroke="#FACC15" stroke-width="1.8" fill="rgba(250,204,21,0.12)" />
+          <rect x="76" y="120" width="52" height="18" rx="4" stroke="#FACC15" stroke-width="1.8" fill="rgba(250,204,21,0.12)" />
+          <rect x="292" y="120" width="52" height="18" rx="4" stroke="#FACC15" stroke-width="1.8" fill="rgba(250,204,21,0.12)" />
+          <!-- Axles & Chassis -->
+          <line x1="102" y1="44" x2="102" y2="120" stroke="rgba(96,165,250,0.6)" stroke-width="1.8" stroke-dasharray="4 3" />
+          <line x1="318" y1="44" x2="318" y2="120" stroke="rgba(96,165,250,0.6)" stroke-width="1.8" stroke-dasharray="4 3" />
+          <rect x="112" y="50" width="196" height="64" rx="10" stroke="#3B82F6" stroke-width="2" fill="rgba(59,130,246,0.12)" />
+          <!-- CoG & Cardan Axes -->
+          <circle cx="210" cy="82" r="6" fill="#FACC15" />
+          <line x1="210" y1="82" x2="275" y2="82" stroke="#60A5FA" stroke-width="2" />
+          <line x1="210" y1="82" x2="210" y2="54" stroke="#60A5FA" stroke-width="2" />
+          <text x="282" y="85" font-family="JetBrains Mono" font-size="9.5" fill="#93C5FD">x_V (ROLL φ)</text>
+          <text x="150" y="70" font-family="JetBrains Mono" font-size="9" fill="#FDE047">CoG · YAW ψ</text>
+          <text x="210" y="104" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#CBD5E1">SINGLE / TWIN TRACK · 3D MBS</text>
+          <text x="102" y="154" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" fill="#94A3B8">REAR AXLE (l_h)</text>
+          <text x="318" y="154" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" fill="#94A3B8">FRONT AXLE (l_v)</text>
         </svg>
 
         <!-- DGT302: FFT Spectrum & Pole-Zero Unit Circle -->
