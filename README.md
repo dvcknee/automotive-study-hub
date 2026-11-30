@@ -4,7 +4,7 @@
 
 Personal study notes and exam-prep hub for **Digital Automotive Technology** courses at FPT University, built with VitePress and deployed on GitHub Pages.
 
-> **Transparency note:** Most subject notes, glossaries, and practice MCQs in this repository were synthesized using an AI-assisted workflow (NotebookLM from course slides/textbooks + formula/technical review) to speed up personal study and quick lookup, rather than written completely by hand.
+> **Transparency note:** Most subject notes, glossaries, and practice MCQs in this repository were synthesized using an AI-assisted workflow (NotebookLM from course slides/textbooks + formula/technical review) to speed up personal study and quick lookup, rather than written completely by hand. Because official course slides for `FSD201` are not yet published on FPTU FLM, its 6 chapters are explicitly labeled as a **Pre-Syllabus Reference Pack** grounded in verified public documentation ([Autoware Foundation Architecture v1](https://autowarefoundation.github.io/autoware-documentation/main/design/autoware-architecture-v1/) and [Algorithms for Automated Driving](https://thomasfermi.github.io/Algorithms-for-Automated-Driving/)).
 
 ---
 
