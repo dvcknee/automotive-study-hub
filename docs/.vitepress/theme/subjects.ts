@@ -169,6 +169,20 @@ export const subjects: SubjectMeta[] = [
     highlights: ['LTI · z-Transform & ROC', 'DFT & Radix-2 FFT', 'FIR / IIR · Multirate · Wiener']
   },
   {
+    code: 'FSD201',
+    semester: 'Kỳ 5',
+    name: 'Fundamentals of Self-Driving Cars',
+    shortName: 'Self-Driving Cars',
+    body: 'Bộ tài liệu nền tảng xây dựng từ nguồn kiểm chứng Tier 1–2 (Autoware Foundation Architecture v1 & Algorithms for Automated Driving) trong thời gian chờ FLM công bố slide chính thức: Kiến trúc Sense–Plan–Act, LiDAR/Camera/Radar & Lane Detection (IPM), định vị NDT/EKF & Lanelet2, Behavior/Motion Planning, Bicycle Model, Pure Pursuit, PID và tích hợp ROS 2 Drive-by-Wire.',
+    stats: '6 chương · 30 MCQ',
+    badge: 'Reference Pack',
+    href: '/fsd201/',
+    accent: '#14B8A6',
+    image: '/images/sec-fsd201.jpg',
+    alt: 'Cụm cảm biến LiDAR và đa camera nhận thức trên mui xe tự hành',
+    highlights: ['Autoware v1 · Sense-Plan-Act', 'NDT/EKF · Lanelet2 · Planning', 'Bicycle · Pure Pursuit · PID']
+  },
+  {
     code: 'ATS301',
     semester: 'Kỳ 6',
     name: 'AUTOSAR Design and Modeling',

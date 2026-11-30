@@ -8,7 +8,7 @@ Personal study notes and exam-prep hub for **Digital Automotive Technology** cou
 
 ---
 
-## Core Automotive Subjects (12 Courses · 150 Chapters · 460 MCQs)
+## Core Automotive Subjects (13 Courses · 156 Chapters · 490 MCQs)
 
 > **Scope note:** This hub intentionally curates only core **Digital Automotive & Embedded Engineering** courses from the curriculum (general education and foundational software engineering courses are omitted, which is why semester numbers are non-consecutive).
 
@@ -34,9 +34,10 @@ Personal study notes and exam-prep hub for **Digital Automotive Technology** cou
 | [**PEB301**](https://dvcknee.github.io/automotive-study-hub/peb301/) | Practice of Embedded System (MaaZEDU S32K144) | Sem 5 | 7 lab modules, 35 practice MCQs |
 | [**ATS301**](https://dvcknee.github.io/automotive-study-hub/ats301/) | AUTOSAR Design and Modeling (Classic AUTOSAR) | Sem 6 | 5 parts (S1–60 + 30 CQs), 25 practice MCQs |
 
-### 4. Embedded Linux & Signal Processing
+### 4. Autonomous Driving, Embedded Linux & Signal Processing
 | Code | Subject | Term | Contents |
 | :---: | :--- | :---: | :--- |
+| [**FSD201**](https://dvcknee.github.io/automotive-study-hub/fsd201/) | Fundamentals of Self-Driving Cars *(Pre-Syllabus Ref)* | Sem 5 | 6 chapters, 30 practice MCQs (Autoware v1 & Open AD) |
 | [**LOS201**](https://dvcknee.github.io/automotive-study-hub/los201/) | Linux & Open Source Platform (Yocto / PREEMPT_RT) | Sem 5 | 19 chapters, 95 practice MCQs |
 | [**DGT302**](https://dvcknee.github.io/automotive-study-hub/dgt302/) | Digital Signal Processing (Proakis & Manolakis) | Sem 5 | 12 chapters, 60 practice MCQs |
 
@@ -47,7 +48,7 @@ Personal study notes and exam-prep hub for **Digital Automotive Technology** cou
 - **Framework:** VitePress + Vue 3
 - **Math rendering:** Built-in LaTeX math (`markdown.math: true`) for equations and transforms
 - **Theming:** Per-subject scoped CSS (`docs/.vitepress/theme/subject-*.css`) switched via `ThemeLayout.vue`
-- **Homepage sync:** `docs/.vitepress/theme/subjects.ts` drives all 12 homepage subject sections, scroll rail, and footer
+- **Homepage sync:** `docs/.vitepress/theme/subjects.ts` drives all 13 homepage subject sections, scroll rail, and footer
 - **Search, CI/CD & Security:** Local full-text search (`Ctrl + K`), automated GitHub Pages deployment with least-privilege permissions, strict CSP/iframe sandboxing, and weekly Dependabot updates
 
 ```text
@@ -59,7 +60,7 @@ automotive-study-hub/
     ├── .vitepress/
     │   ├── config.mts       # Nav, sidebars, CSP headers & subject page classes
     │   └── theme/           # subjects.ts, HomeLanding.vue, SubjectLanding.vue, subject-*.css
-    ├── public/images/       # Cover photography for all 12 homepage sections
+    ├── public/images/       # Cover photography for all 13 homepage sections
     └── <subject-code>/      # Chapter markdown files & subject index pages
 ```
 

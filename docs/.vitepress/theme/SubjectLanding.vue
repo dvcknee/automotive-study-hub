@@ -32,7 +32,7 @@ const props = defineProps<{
   diagramTag: string
   diagramFootLeft: string
   diagramFootRight: string
-  diagramType: 'ebs211' | 'ebs311' | 'peb301' | 'los201' | 'dgt302' | 'msa201' | 'ats301'
+  diagramType: 'ebs211' | 'ebs311' | 'peb301' | 'los201' | 'dgt302' | 'msa201' | 'ats301' | 'fsd201'
   blocks: ModuleBlock[]
 }>()
 </script>
@@ -189,6 +189,35 @@ const props = defineProps<{
 
           <rect x="24" y="122" width="280" height="24" rx="6" stroke="rgba(148,163,184,0.45)" fill="rgba(255,255,255,0.04)" />
           <text x="164" y="138" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#CBD5E1">EAL (IoHwAb/CanIf) · MCAL (Can/Adc/Fls)</text>
+        </svg>
+
+        <!-- FSD201: Autoware Sense -> Plan -> Act Pipeline -->
+        <svg v-else-if="props.diagramType === 'fsd201'" viewBox="0 0 420 165" class="sub-svg" fill="none">
+          <rect x="18" y="16" width="112" height="46" rx="7" stroke="#14B8A6" stroke-width="1.8" fill="rgba(20,184,166,0.14)" />
+          <text x="74" y="36" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#5EEAD4">SENSING</text>
+          <text x="74" y="51" text-anchor="middle" font-family="JetBrains Mono" font-size="8.2" fill="#94A3B8">LiDAR·Cam·Radar</text>
+
+          <rect x="154" y="16" width="112" height="46" rx="7" stroke="#38BDF8" stroke-width="1.8" fill="rgba(56,189,248,0.14)" />
+          <text x="210" y="36" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#7DD3FC">PERCEPTION</text>
+          <text x="210" y="51" text-anchor="middle" font-family="JetBrains Mono" font-size="8.2" fill="#94A3B8">NDT·EKF·Lanelet2</text>
+
+          <rect x="290" y="16" width="112" height="46" rx="7" stroke="#14B8A6" stroke-width="1.8" fill="rgba(20,184,166,0.14)" />
+          <text x="346" y="36" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#5EEAD4">PLANNING</text>
+          <text x="346" y="51" text-anchor="middle" font-family="JetBrains Mono" font-size="8.2" fill="#94A3B8">Behavior·Motion</text>
+
+          <line x1="130" y1="39" x2="154" y2="39" stroke="#38BDF8" stroke-width="1.8" />
+          <line x1="266" y1="39" x2="290" y2="39" stroke="#38BDF8" stroke-width="1.8" />
+          <line x1="346" y1="62" x2="346" y2="90" stroke="#14B8A6" stroke-width="1.8" />
+
+          <rect x="218" y="90" width="184" height="52" rx="7" stroke="#38BDF8" stroke-width="1.8" fill="rgba(56,189,248,0.12)" />
+          <text x="310" y="112" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#BAE6FD">CONTROL &amp; CMD GATE</text>
+          <text x="310" y="128" text-anchor="middle" font-family="JetBrains Mono" font-size="8.2" fill="#94A3B8">MPC · Pure Pursuit · PID · MRM</text>
+
+          <rect x="18" y="90" width="176" height="52" rx="7" stroke="rgba(20,184,166,0.65)" stroke-width="1.6" fill="rgba(255,255,255,0.03)" />
+          <text x="106" y="112" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#99F6E4">VEHICLE INTERFACE</text>
+          <text x="106" y="128" text-anchor="middle" font-family="JetBrains Mono" font-size="8.2" fill="#CBD5E1">ROS 2 → CAN → Drive-by-Wire</text>
+
+          <line x1="218" y1="116" x2="194" y2="116" stroke="#14B8A6" stroke-width="1.8" />
         </svg>
 
         <!-- DGT302: FFT Spectrum & Pole-Zero Unit Circle -->

@@ -33,6 +33,8 @@ export default defineConfig({
       pageData.frontmatter.pageClass = 'subject-msa201'
     } else if (pageData.relativePath.startsWith('ats301/')) {
       pageData.frontmatter.pageClass = 'subject-ats301'
+    } else if (pageData.relativePath.startsWith('fsd201/')) {
+      pageData.frontmatter.pageClass = 'subject-fsd201'
     } else if (pageData.relativePath.startsWith('asi101/')) {
       pageData.frontmatter.pageClass = 'subject-asi101'
     }
@@ -88,6 +90,7 @@ export default defineConfig({
           { text: 'Kỳ 5 — PEB301 (Practice of Embedded)', link: '/peb301/' },
           { text: 'Kỳ 5 — LOS201 (Linux & Open Source)', link: '/los201/' },
           { text: 'Kỳ 5 — DGT302 (Digital Signal Processing)', link: '/dgt302/' },
+          { text: 'Kỳ 5 — FSD201 (Self-Driving Cars · Ref)', link: '/fsd201/' },
           { text: 'Kỳ 6 — ATS301 (AUTOSAR Design & Modeling)', link: '/ats301/' }
         ]
       },
@@ -516,6 +519,27 @@ export default defineConfig({
             { text: 'Ch. 3 — Diagnostics & NvM Stack (S37–50)', link: '/ats301/chuong-03' },
             { text: 'Ch. 4 — System Integration (S51–60)', link: '/ats301/chuong-04' },
             { text: 'Ch. 5 — Constructive Questions & Review', link: '/ats301/chuong-05' }
+          ]
+        }
+      ],
+      '/fsd201/': [
+        { text: 'FSD201 — Mở đầu', items: [{ text: 'Tổng quan môn FSD201', link: '/fsd201/' }] },
+        {
+          text: '01 · Sense, Perception & HD Maps',
+          collapsed: false,
+          items: [
+            { text: 'Ch. 1 — Architecture & Vehicle Interface', link: '/fsd201/chuong-01' },
+            { text: 'Ch. 2 — Sensing, Perception & Lane Detection', link: '/fsd201/chuong-02' },
+            { text: 'Ch. 3 — Localization (NDT/EKF) & HD Maps', link: '/fsd201/chuong-03' }
+          ]
+        },
+        {
+          text: '02 · Plan, Control & ROS 2 DBW',
+          collapsed: false,
+          items: [
+            { text: 'Ch. 4 — Mission, Behavior & Motion Planning', link: '/fsd201/chuong-04' },
+            { text: 'Ch. 5 — Bicycle Model, Pure Pursuit & PID', link: '/fsd201/chuong-05' },
+            { text: 'Ch. 6 — ROS 2 Integration, Gate & DBW', link: '/fsd201/chuong-06' }
           ]
         }
       ]
