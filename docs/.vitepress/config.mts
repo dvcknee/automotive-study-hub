@@ -1,7 +1,9 @@
 import { defineConfig } from 'vitepress'
 
+const base = process.env.VITEPRESS_BASE || '/'
+
 export default defineConfig({
-  base: process.env.VITEPRESS_BASE || '/',
+  base,
   lang: 'vi-VN',
   title: 'AUTOMOTIVE HUB',
   description: 'Cổng tài liệu tổng hợp & ôn tập các môn chuyên ngành Công nghệ Ô tô số (FPTU)',
@@ -40,6 +42,10 @@ export default defineConfig({
     }
   },
   head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }],
+    ['link', { rel: 'icon', type: 'image/png', sizes: '64x64', href: `${base}favicon.png` }],
+    ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: `${base}apple-touch-icon.png` }],
+    ['meta', { name: 'theme-color', content: '#0B1D26' }],
     ['meta', { name: 'referrer', content: 'strict-origin-when-cross-origin' }],
     [
       'meta',
@@ -60,6 +66,7 @@ export default defineConfig({
     ]
   ],
   themeConfig: {
+    logo: '/favicon.svg',
     siteTitle: 'AUTOMOTIVE',
     search: {
       provider: 'local',
