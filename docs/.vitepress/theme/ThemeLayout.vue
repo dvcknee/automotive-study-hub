@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import DefaultTheme from 'vitepress/theme'
+import DefaultTheme, { useSidebar } from 'vitepress/theme'
 import { useRoute, useRouter, withBase } from 'vitepress'
 import { ref, watch, onMounted, onUnmounted, nextTick } from 'vue'
 import {
@@ -11,9 +11,34 @@ import {
   formatShortLabel
 } from './readingProgress'
 
+const SIDEBAR_PREF_KEY = 'automotive_hub_sidebar_collapsed_v1'
+
 const { Layout } = DefaultTheme
+const { hasSidebar } = useSidebar()
 const route = useRoute()
 const router = useRouter()
+
+const sidebarCollapsed = ref(false)
+
+function applySidebarCollapsed(collapsed: boolean) {
+  if (typeof document === 'undefined') return
+  const root = document.documentElement
+  if (collapsed) {
+    root.dataset.sidebarCollapsed = 'true'
+  } else {
+    delete root.dataset.sidebarCollapsed
+  }
+}
+
+function toggleSidebar() {
+  sidebarCollapsed.value = !sidebarCollapsed.value
+  applySidebarCollapsed(sidebarCollapsed.value)
+  try {
+    window.localStorage.setItem(SIDEBAR_PREF_KEY, sidebarCollapsed.value ? '1' : '0')
+  } catch {
+    // Ignore storage errors
+  }
+}
 
 const resumeToast = ref<{ visible: boolean; label: string; pct: number }>({
   visible: false,
@@ -243,6 +268,13 @@ function handleEnterPage(rawHref: string, fromHref: string, isInitialMount = fal
 }
 
 onMounted(() => {
+  try {
+    sidebarCollapsed.value = window.localStorage.getItem(SIDEBAR_PREF_KEY) === '1'
+  } catch {
+    sidebarCollapsed.value = false
+  }
+  applySidebarCollapsed(sidebarCollapsed.value)
+
   syncSubjectTheme(route.path)
   lastKnownPath = normalizeAppPath(window.location.pathname)
 
@@ -322,7 +354,26 @@ watch(
 </script>
 
 <template>
-  <Layout />
+  <Layout>
+    <template #nav-bar-content-before>
+      <button
+        v-if="hasSidebar"
+        type="button"
+        class="hub-sidebar-toggle"
+        :aria-label="sidebarCollapsed ? 'Mở mục lục' : 'Thu gọn mục lục'"
+        :aria-expanded="!sidebarCollapsed"
+        :title="sidebarCollapsed ? 'Mở mục lục' : 'Thu gọn mục lục'"
+        @click="toggleSidebar"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <line x1="9" y1="4" x2="9" y2="20" />
+          <path v-if="sidebarCollapsed" d="M13 10l2.5 2-2.5 2" />
+          <path v-else d="M15.5 10l-2.5 2 2.5 2" />
+        </svg>
+      </button>
+    </template>
+  </Layout>
 
   <Transition name="hub-toast">
     <div v-if="resumeToast.visible" class="hub-resume-toast" role="status" aria-live="polite">
