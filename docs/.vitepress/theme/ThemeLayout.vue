@@ -177,6 +177,17 @@ function decorateSidebarVisited() {
   })
 }
 
+function closeOpenMenus() {
+  if (typeof document === 'undefined') return
+  const active = document.activeElement as HTMLElement | null
+  if (active && typeof active.blur === 'function') {
+    active.blur()
+  }
+  document.querySelectorAll('.VPFlyout .button[aria-expanded="true"]').forEach((btn) => {
+    btn.setAttribute('aria-expanded', 'false')
+  })
+}
+
 function handleEnterPage(rawHref: string, fromHref: string, isInitialMount = false) {
   if (typeof window === 'undefined') return
   const hasHash = rawHref.includes('#') || (isInitialMount && Boolean(window.location.hash))
@@ -256,6 +267,7 @@ onMounted(() => {
       if (!cameFromSameSubjectChapter) {
         const progress = getSubjectProgress(toSubject)
         if (progress?.lastPath && !isSubjectIndexPath(progress.lastPath)) {
+          closeOpenMenus()
           const targetHref = withBase(progress.lastPath)
           window.setTimeout(() => {
             router.go(targetHref)
@@ -268,6 +280,7 @@ onMounted(() => {
   }
 
   router.onAfterRouteChange = (to: string) => {
+    closeOpenMenus()
     handleEnterPage(to, lastKnownPath, false)
     lastKnownPath = normalizeAppPath(to)
   }
