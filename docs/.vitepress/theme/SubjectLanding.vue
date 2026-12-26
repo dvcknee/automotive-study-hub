@@ -1,5 +1,13 @@
 <script setup lang="ts">
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { withBase } from 'vitepress'
+import {
+  getSubjectFromPath,
+  getSubjectProgress,
+  normalizeAppPath,
+  formatShortLabel,
+  type SubjectProgress
+} from './readingProgress'
 
 export interface ChapterItem {
   num: string
@@ -35,6 +43,35 @@ const props = defineProps<{
   diagramType: 'ebs211' | 'ebs311' | 'peb301' | 'los201' | 'dgt302' | 'msa201' | 'ats301' | 'fsd201'
   blocks: ModuleBlock[]
 }>()
+
+const savedProgress = ref<SubjectProgress | null>(null)
+
+function syncProgress() {
+  const subject = getSubjectFromPath(props.primaryLink)
+  savedProgress.value = subject ? getSubjectProgress(subject) : null
+}
+
+const activePrimaryLink = computed(() => savedProgress.value?.lastPath || props.primaryLink)
+const activePrimaryCta = computed(() => {
+  if (!savedProgress.value?.lastPath) return props.primaryCta
+  const lbl = formatShortLabel(savedProgress.value.lastPath, savedProgress.value.lastTitle)
+  const pct = savedProgress.value.scrollPct
+  return pct > 0 ? `Tiếp tục ${lbl} (${pct}%)` : `Tiếp tục ${lbl}`
+})
+
+function isChapterRead(link: string): boolean {
+  if (!savedProgress.value?.visited) return false
+  return savedProgress.value.visited.includes(normalizeAppPath(link))
+}
+
+onMounted(() => {
+  syncProgress()
+  window.addEventListener('hub-progress-updated', syncProgress)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('hub-progress-updated', syncProgress)
+})
 </script>
 
 <template>
@@ -65,8 +102,8 @@ const props = defineProps<{
         <p class="sub-desc">{{ props.desc }}</p>
 
         <div class="sub-actions">
-          <a class="sub-btn-primary" :href="withBase(props.primaryLink)">
-            {{ props.primaryCta }} →
+          <a class="sub-btn-primary" :href="withBase(activePrimaryLink)">
+            {{ activePrimaryCta }} →
           </a>
           <a class="sub-btn-ghost" :href="withBase(props.secondaryLink)">
             {{ props.secondaryCta }}
@@ -251,9 +288,16 @@ const props = defineProps<{
           <p class="sub-card-sub">{{ b.sub }}</p>
 
           <div class="sub-ch-list">
-            <a v-for="ch in b.chapters" :key="ch.num" :href="withBase(ch.link)" class="sub-ch">
+            <a
+              v-for="ch in b.chapters"
+              :key="ch.num"
+              :href="withBase(ch.link)"
+              class="sub-ch"
+              :class="{ 'is-read': isChapterRead(ch.link) }"
+            >
               <span class="sub-ch-num">{{ ch.num }}</span>
               <span class="sub-ch-name">{{ ch.name }}</span>
+              <span v-if="isChapterRead(ch.link)" class="sub-ch-read-dot" aria-label="Đã xem"></span>
               <span class="sub-ch-arrow">→</span>
             </a>
           </div>
@@ -457,6 +501,7 @@ const props = defineProps<{
 
 .sub-ch-num { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700; color: var(--sub-primary); min-width: 24px; }
 .sub-ch-name { flex: 1; font-size: 0.92rem; font-weight: 500; }
+.sub-ch-read-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--sub-primary); flex-shrink: 0; }
 .sub-ch-arrow { color: var(--sub-secondary); font-weight: 700; }
 
 @media (max-width: 960px) {

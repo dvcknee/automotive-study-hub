@@ -2,18 +2,67 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { withBase } from 'vitepress'
 import { subjects } from './subjects'
+import {
+  getAllProgress,
+  formatShortLabel,
+  clearAllProgress,
+  type ReadingStore
+} from './readingProgress'
 
 const activeSection = ref('hero')
+const progressMap = ref<ReadingStore>({})
+
+function refreshProgress() {
+  progressMap.value = getAllProgress()
+}
+
+const latestEntry = computed(() => {
+  const store = progressMap.value
+  let best: { code: string; name: string; label: string; href: string; pct: number } | null = null
+  let bestTime = 0
+  for (const sub of subjects) {
+    const p = store[sub.code.toLowerCase()]
+    if (p?.lastPath && (p.updatedAt || 0) > bestTime) {
+      bestTime = p.updatedAt || 0
+      best = {
+        code: sub.code,
+        name: sub.shortName,
+        label: formatShortLabel(p.lastPath, p.lastTitle),
+        href: p.lastPath,
+        pct: p.scrollPct || 0
+      }
+    }
+  }
+  return best
+})
+
+const hasAnyProgress = computed(() => Object.keys(progressMap.value).length > 0)
+
+function handleResetProgress() {
+  clearAllProgress()
+}
 
 const cards = computed(() =>
   subjects.map((sub, idx) => {
     const num = String(idx + 1).padStart(2, '0')
+    const p = progressMap.value[sub.code.toLowerCase()]
+    const visitedCount = p?.visited?.length || 0
+    const resumeHref = p?.lastPath || sub.href
+    const resumeLabel = p?.lastPath ? formatShortLabel(p.lastPath, p.lastTitle) : ''
+    const progressText =
+      p?.lastPath
+        ? `Đang đọc ${resumeLabel}${p.scrollPct > 0 ? ` (${p.scrollPct}%)` : ''} · Đã xem ${visitedCount} bài`
+        : ''
     return {
       ...sub,
       id: `section-${num}`,
       num,
       kicker: `${sub.semester.toUpperCase()} · ${sub.code}`,
-      cta: `Mở môn ${sub.code}`,
+      cta: p?.lastPath ? `Tiếp tục ${resumeLabel}` : `Mở môn ${sub.code}`,
+      targetHref: resumeHref,
+      progressText,
+      scrollPct: p?.scrollPct || 0,
+      hasProgress: Boolean(p?.lastPath),
       reverse: idx % 2 === 1
     }
   })
@@ -27,6 +76,10 @@ const sections = computed(() => [
 let observer: IntersectionObserver | null = null
 
 onMounted(() => {
+  refreshProgress()
+  window.addEventListener('hub-progress-updated', refreshProgress)
+  window.addEventListener('storage', refreshProgress)
+
   observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
@@ -45,6 +98,8 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  window.removeEventListener('hub-progress-updated', refreshProgress)
+  window.removeEventListener('storage', refreshProgress)
   if (observer) observer.disconnect()
 })
 
@@ -96,7 +151,15 @@ function scrollTo(id: string) {
         </p>
 
         <div class="mntn-hero-actions">
-          <a class="mntn-btn-gold" :href="withBase('/asi101/')">
+          <a
+            v-if="latestEntry"
+            class="mntn-btn-gold"
+            :href="withBase(latestEntry.href)"
+          >
+            <span>Tiếp tục {{ latestEntry.code }} · {{ latestEntry.label }}</span>
+            <span class="mntn-arrow">→</span>
+          </a>
+          <a v-else class="mntn-btn-gold" :href="withBase('/asi101/')">
             <span>Mở môn ASI101</span>
             <span class="mntn-arrow">→</span>
           </a>
@@ -125,9 +188,16 @@ function scrollTo(id: string) {
           </div>
           <h2 class="mntn-story-title">{{ card.name }}</h2>
           <p class="mntn-story-body">{{ card.body }}</p>
+          <p
+            v-if="card.hasProgress"
+            class="mntn-progress-line"
+            :style="{ color: card.accent }"
+          >
+            {{ card.progressText }}
+          </p>
           <a
             class="mntn-read-more"
-            :href="withBase(card.href)"
+            :href="withBase(card.targetHref)"
             :style="{ color: `${card.accent} !important` }"
           >
             <span>{{ card.cta }}</span>
@@ -139,7 +209,7 @@ function scrollTo(id: string) {
           <a
             v-if="card.image"
             class="mntn-img-frame mntn-img-link"
-            :href="withBase(card.href)"
+            :href="withBase(card.targetHref)"
           >
             <img :src="withBase(card.image)" :alt="card.alt || card.name" loading="lazy" />
           </a>
@@ -148,7 +218,7 @@ function scrollTo(id: string) {
           <a
             v-else
             class="mntn-img-frame mntn-poster"
-            :href="withBase(card.href)"
+            :href="withBase(card.targetHref)"
             :style="{ '--poster-accent': card.accent }"
           >
             <div class="mntn-poster-grid" aria-hidden="true"></div>
@@ -207,6 +277,14 @@ function scrollTo(id: string) {
           <a href="https://github.com/dvcknee/automotive-study-hub" target="_blank" rel="noopener noreferrer">
             GitHub Repository ↗
           </a>
+          <button
+            v-if="hasAnyProgress"
+            type="button"
+            class="mntn-reset-link"
+            @click="handleResetProgress"
+          >
+            Đặt lại tiến độ đọc
+          </button>
         </div>
       </div>
     </footer>
@@ -447,7 +525,36 @@ function scrollTo(id: string) {
   font-size: 1.02rem;
   line-height: 1.85;
   color: #bfd0d9;
-  margin: 0 0 1.8rem;
+  margin: 0 0 1.4rem;
+}
+
+.mntn-progress-line {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0.9;
+  margin: 0 0 1rem;
+}
+
+.mntn-reset-link {
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: left;
+  font-size: 0.88rem;
+  color: #8fa6b3;
+  cursor: pointer;
+  margin-top: 0.4rem;
+  transition: color 0.18s ease;
+}
+
+.mntn-reset-link:hover {
+  color: #fbd784;
+}
+
+.mntn-reset-link:active {
+  opacity: 0.75;
 }
 
 .mntn-read-more {

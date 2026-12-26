@@ -159,3 +159,98 @@ html {
 .VPPage {
   padding: 0 !important;
 }
+
+/* Reading Progress: subtle visited dot in Sidebar */
+.VPSidebarItem a.link.is-read {
+  position: relative;
+  padding-right: 1rem;
+}
+
+.VPSidebarItem a.link.is-read::after {
+  content: '';
+  position: absolute;
+  right: 0.25rem;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--vp-c-brand-1);
+  opacity: 0.75;
+  transform: translateY(-50%);
+}
+
+/* Reading Progress: resume toast */
+.hub-resume-toast {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.65rem 0.9rem 0.65rem 1.05rem;
+  border-radius: 999px;
+  background-color: var(--vp-c-bg-elv, #0f2632);
+  border: 1px solid var(--vp-c-border, rgba(255, 255, 255, 0.14));
+  color: var(--vp-c-text-1, #ffffff);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.hub-resume-text {
+  white-space: nowrap;
+}
+
+.hub-resume-btn {
+  border: 1px solid var(--vp-c-brand-1, #fbd784);
+  background: transparent;
+  color: var(--vp-c-brand-1, #fbd784);
+  border-radius: 999px;
+  padding: 0.24rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+}
+
+.hub-resume-btn:hover {
+  background-color: var(--vp-c-brand-1, #fbd784);
+  color: #0b1d26;
+}
+
+.hub-resume-btn:active {
+  transform: scale(0.96);
+}
+
+.hub-toast-enter-active,
+.hub-toast-leave-active {
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.hub-toast-enter-from,
+.hub-toast-leave-to {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hub-toast-enter-active,
+  .hub-toast-leave-active,
+  .hub-resume-btn {
+    transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .hub-resume-toast {
+    right: 1rem;
+    left: 1rem;
+    bottom: 1rem;
+    justify-content: space-between;
+  }
+}
